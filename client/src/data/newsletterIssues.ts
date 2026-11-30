@@ -31,7 +31,7 @@ export const newsletterIssues: NewsletterIssue[] = [
       "Rumour: there's a lot of talk about new models in testing, such as “Opus 5.6”, but Anthropic hasn't confirmed anything."
     ],
     "pdf": "/newsletter/claude-this-week-2026-w48.pdf",
-    "pages": 4,
-    "sizeKb": 96
+    "pages": 5,
+    "sizeKb": 322
   }
 ];

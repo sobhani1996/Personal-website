@@ -1,0 +1,397 @@
+{
+  "id": "2026-w48",
+  "no": 1,
+  "from": "2026-11-23",
+  "to": "2026-11-29",
+  "headline": "Claude artifacts can now be installed as desktop apps",
+  "dek": "And for marketers, two new tutorials landed this week: connecting Google Ads to Claude, and a full SEO audit run by AI agents.",
+  "tldr": [
+    "**Install as app** (from 24 November): any artifact in the Claude desktop app for Mac and Windows can become its own app, with its own icon and window. It's in beta on all plans, including Free.",
+    "**Google Ads**: a new step-by-step tutorial shows how to connect Google Ads to Claude Desktop through MCP. There's still no Google-published Google Ads connector in Claude's directory.",
+    "**SEO**: the free Claude SEO plugin has reached version 2.6.3, and its creator has published a 48-minute walkthrough.",
+    "**Content and social**: Corey Haines's free Marketing Skills plugin adds ready-made marketing skills to Claude.",
+    "**Rumour**: there's a lot of talk about new models in testing, such as “Opus 5.6”, but Anthropic hasn't confirmed anything."
+  ],
+  "map": {
+    "areas": [
+      {
+        "t": "Google Ads",
+        "s": "ads"
+      },
+      {
+        "t": "Meta Ads",
+        "s": "ads"
+      },
+      {
+        "t": "SEO",
+        "s": "seo"
+      },
+      {
+        "t": "GA4",
+        "s": "ga4"
+      },
+      {
+        "t": "Content",
+        "s": "content"
+      },
+      {
+        "t": "Social",
+        "s": "content"
+      }
+    ],
+    "rows": [
+      {
+        "t": "Install as app",
+        "s": "install-app",
+        "v": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "t": "Google Ads connection",
+        "s": "ads",
+        "v": [
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "t": "Claude SEO plugin",
+        "s": "seo",
+        "v": [
+          0,
+          0,
+          2,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "t": "Marketing Skills",
+        "s": "content",
+        "v": [
+          1,
+          1,
+          1,
+          0,
+          2,
+          2
+        ]
+      },
+      {
+        "t": "Skills over MCP",
+        "s": "dev",
+        "v": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "t": "Claude Ship",
+        "s": "dev",
+        "v": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": "Opus 5.6",
+        "s": "rumour",
+        "v": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rumour": true
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "install-app",
+      "title": "Main story: artifacts can now become desktop apps",
+      "points": [
+        "Since 24 November, the Claude desktop app for Mac and Windows has an **Install as app** option. Open an artifact, choose Install as app from its title menu or by right-clicking, and confirm.",
+        "The installed app gets its own icon and window: in the Claude Apps folder on a Mac and in the Start menu on Windows. Whenever you change the artifact in Claude, the app updates itself.",
+        "There are three permission levels: **Default** (what a browser tab can do), **App permissions** (always-on-top windows, global keyboard shortcuts and notifications) and **Full computer access** (running programs and reading, changing or deleting files without asking).",
+        "Apps can use your connectors. Every request an app sends to Claude counts towards your plan's usage limits, and you need to be online and signed in to open it.",
+        "Not installable: Docs, Slides and Sheets artifacts, and older artifacts. Linux isn't listed yet, and on Enterprise plans an admin has to switch it on first."
+      ],
+      "videos": [
+        {
+          "t": "Claude Artifacts Just Became Desktop Apps (3 Catches)",
+          "d": "2026-11-28",
+          "u": "https://www.youtube.com/watch?v=ZUJA9v42Lx8",
+          "n": "How Install as app works, the permission levels, and three limitations to know before you install."
+        },
+        {
+          "t": "Claude Turns 1 Sentence Into a Desktop App (Mac + Windows)",
+          "u": "https://www.youtube.com/watch?v=zhztepls8Yw",
+          "n": "From one sentence to an installed app, with a few example prompts."
+        },
+        {
+          "t": "Turn artifacts into Mac and Windows apps",
+          "ch": "Claude",
+          "d": "2026-11-24",
+          "u": "https://claude.com/resources/articles/install-as-app",
+          "official": true,
+          "n": "The official announcement, with a short demo video."
+        }
+      ],
+      "links": [
+        {
+          "t": "Claude Now Lets You Install Artifacts as Desktop Apps",
+          "src": "MacRumors",
+          "u": "https://www.macrumors.com/2026/11/25/claude-install-artifacts-desktop-apps/"
+        }
+      ]
+    },
+    {
+      "id": "ads",
+      "title": "Google Ads: a new tutorial on connecting your ad account to Claude",
+      "points": [
+        "A new step-by-step tutorial shows how to connect Google Ads to Claude Desktop through MCP and analyse campaign data right there.",
+        "Claude's connector directory still has no connector published by Google itself. Google's official server is open source and read-only, and you have to run it yourself; it needs a Google Cloud project and a developer token.",
+        "The easier route is a third-party service: Supermetrics and Windsor.ai are in Claude's directory, and Adspirer is a verified plugin that covers Google, Meta, TikTok and LinkedIn together."
+      ],
+      "videos": [
+        {
+          "t": "How to Connect Google Ads MCP to Claude Desktop (Step-by-Step Guide)",
+          "d": "2026-11-25",
+          "u": "https://www.youtube.com/watch?v=AV_OSIbexxM",
+          "n": "Step by step: connecting Google Ads to Claude Desktop and analysing campaign data."
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "seo",
+      "title": "SEO: a free plugin that audits a whole site with a team of agents",
+      "points": [
+        "**Claude SEO** is a free, open-source plugin for Claude Code. Version 2.6.3 includes 29 skills and 20 specialist agents: technical SEO, schema, Core Web Vitals, local and e-commerce SEO, and readiness for AI search (GEO).",
+        "Run `/seo audit` with a site's URL and you get a score from 0 to 100, a fix list ranked by impact and a PDF report.",
+        "It needs Claude Code and Python 3.11 to 3.14, so you'll be working in a terminal."
+      ],
+      "videos": [
+        {
+          "t": "Claude SEO Masterclass: Full Site Audit With AI Agents (Free)",
+          "ch": "Agrici Daniel",
+          "d": "2026-11-26",
+          "u": "https://www.youtube.com/watch?v=ahcFBHCOk_Y",
+          "n": "The plugin's creator audits two real sites live and explains the results one by one."
+        }
+      ],
+      "links": [
+        {
+          "t": "claude-seo",
+          "src": "GitHub",
+          "u": "https://github.com/AgricIDaniel/claude-seo"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "title": "Content and social: a free plugin of ready-made marketing skills",
+      "points": [
+        "**Marketing Skills** by Corey Haines is a free plugin that adds a set of ready-made marketing skills to Claude.",
+        "One of them is built for social media: posts tailored to each platform, a content calendar, short-video scripts and content repurposing.",
+        "You give it your business details once, and everything after that is written with that context."
+      ],
+      "videos": [
+        {
+          "t": "Turn Claude Into a Marketing Team!",
+          "d": "2026-11-25",
+          "len": "Shorts",
+          "u": "https://www.youtube.com/shorts/cad9_qdYp_A",
+          "n": "A short intro to the free Marketing Skills plugin: installing it, adding your business details and getting output."
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "dev",
+      "title": "For developers, in brief",
+      "points": [
+        "**Claude Ship**: agents that review GitHub pull requests, fix errors and approve the changes your team's rules allow. Team and Enterprise only; Code Review is generally available, while PR Steward and Claude Approvals are in beta.",
+        "**Skills over MCP** (public beta in Claude and Claude Code): MCP servers can now bring instructions for using their tools along with the tools themselves, so a connector arrives already knowing how it should be used.",
+        "**Release channels** in Claude Desktop: you can now choose between the stable version and the latest one."
+      ],
+      "videos": [],
+      "links": [
+        {
+          "t": "Anthropic Introduces Claude Ship to Review, Fix, and Approve Pull Requests by Policy",
+          "src": "InfoQ",
+          "u": "https://infoq.com/news/2026/11/anthropic-claude-ship"
+        },
+        {
+          "t": "Anthropic Lets MCP Servers Ship Skills and Run Background Tasks in Claude",
+          "src": "TechRepublic",
+          "u": "https://www.techrepublic.com/article/news-anthropic-claude-mcp-skills-background-tasks/"
+        }
+      ]
+    },
+    {
+      "id": "rumour",
+      "title": "Rumour of the week: Opus 5.6? Nothing official yet",
+      "points": [
+        "Some users say their requests have quietly been routed to models that haven't been announced. Names such as “Opus 5.6” and “Opus Next” are doing the rounds.",
+        "The examples going around, such as a complete presentation from a single prompt, are impressive, but Anthropic hasn't confirmed any of them.",
+        "The latest official models are Opus 5.5 (since 22 September) and, above it, Fable 5.2."
+      ],
+      "videos": [
+        {
+          "t": "Claude Opus 5.6 Made WHAT?! (Anthropic Is Testing 2 New Models)",
+          "ch": "Universe of AI",
+          "d": "2026-11-26",
+          "u": "https://www.youtube.com/watch?v=pdeN9nzcpxQ",
+          "n": "Sample outputs that users attribute to unannounced models."
+        },
+        {
+          "t": "Anthropic Opus 5.6 Leak Shows a Whole New Level of Intelligence",
+          "d": "2026-11-26",
+          "u": "https://www.youtube.com/watch?v=64hGi-04Mx8",
+          "n": "Claims that users have reached an unreleased model inside Claude Code."
+        }
+      ],
+      "links": []
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which artifacts can't be installed with Install as app?",
+      "a": "Docs, Slides and Sheets artifacts, and older artifacts."
+    },
+    {
+      "q": "What are the three permission levels for an installed app?",
+      "a": "Default, App permissions and Full computer access."
+    },
+    {
+      "q": "What do you need to run the Claude SEO plugin?",
+      "a": "Claude Code and Python 3.11 to 3.14."
+    },
+    {
+      "q": "Is there a Google-published Google Ads connector in Claude's directory?",
+      "a": "No. You either run Google's open-source server yourself or use a third-party service such as Supermetrics, Windsor.ai or Adspirer."
+    }
+  ],
+  "carousel": {
+    "cover": {
+      "title": "Claude artifacts are now desktop apps",
+      "sub": "4 Claude updates marketers should know this week"
+    },
+    "slides": [
+      {
+        "type": "list",
+        "title": "The week in 30 seconds",
+        "items": [
+          "**Install as app**: any Claude artifact can become a Mac or Windows app",
+          "**Google Ads**: a new tutorial on connecting your account through MCP",
+          "**SEO**: the free Claude SEO plugin reaches v2.6.3",
+          "**Content**: a free plugin of ready-made marketing skills",
+          "**Rumour**: “Opus 5.6” talk, nothing confirmed"
+        ]
+      },
+      {
+        "type": "item",
+        "tag": "Main story",
+        "title": "Install as app",
+        "lead": "Turn any artifact into its own desktop app.",
+        "bullets": [
+          "Beta on all plans, including Free, on Mac and Windows",
+          "Its own icon and window, and it updates when you edit the artifact",
+          "Uses your connectors and counts towards your plan's limits"
+        ]
+      },
+      {
+        "type": "item",
+        "tag": "Main story",
+        "title": "Before you install",
+        "lead": "Three permission levels, and a few limits.",
+        "bullets": [
+          "Default: what a browser tab can do",
+          "App permissions: always-on-top windows, shortcuts, notifications",
+          "Full access: run programs and change files without asking",
+          "Docs, Slides and Sheets artifacts can't be installed"
+        ]
+      },
+      {
+        "type": "item",
+        "tag": "Google Ads",
+        "title": "Connecting Google Ads to Claude",
+        "lead": "Still no Google-published connector in Claude's directory.",
+        "bullets": [
+          "Google's own MCP server: open source, read-only, you host it",
+          "It needs a Google Cloud project and a developer token",
+          "Easier: Supermetrics, Windsor.ai or the Adspirer plugin",
+          "New this week: a step-by-step setup tutorial"
+        ]
+      },
+      {
+        "type": "item",
+        "tag": "SEO",
+        "title": "Claude SEO plugin v2.6.3",
+        "lead": "A free SEO audit team inside Claude Code.",
+        "bullets": [
+          "29 skills and 20 specialist agents",
+          "One command: /seo audit plus your site's URL",
+          "Score out of 100, fixes ranked by impact, PDF report",
+          "Needs Claude Code and Python 3.11 to 3.14"
+        ]
+      },
+      {
+        "type": "item",
+        "tag": "Content and social",
+        "title": "Marketing Skills plugin",
+        "lead": "Ready-made marketing skills for Claude, free.",
+        "bullets": [
+          "Posts tailored to each social platform",
+          "Content calendars and short-video scripts",
+          "Repurposing one piece of content into many",
+          "Add your business details once"
+        ]
+      },
+      {
+        "type": "map",
+        "title": "Which update touches which channel"
+      },
+      {
+        "type": "item",
+        "tag": "Also this week",
+        "title": "Briefly",
+        "lead": "",
+        "bullets": [
+          "**Claude Ship**: pull-request review agents for Team and Enterprise",
+          "**Skills over MCP**: connectors that bring their own instructions",
+          "**Opus 5.6**: in testing? Anthropic hasn't confirmed it"
+        ]
+      }
+    ],
+    "cta": {
+      "title": "Get the full newsletter",
+      "sub": "Free PDF with every update and video link, plus a quick quiz.",
+      "url": "mrsobhani.uk/newsletter"
+    }
+  },
+  "post": "Claude artifacts can now be installed as desktop apps.\n\nThat was the biggest Claude update of the week (23–29 November). For marketers there was more:\n\n• Google Ads: a new tutorial shows how to connect your account to Claude through MCP. There's still no Google-published connector in Claude's directory.\n• SEO: the free Claude SEO plugin reached v2.6.3, with 29 skills and 20 agents for full site audits.\n• Content: a free Marketing Skills plugin adds ready-made marketing skills to Claude.\n• And a rumour: “Opus 5.6” is said to be in testing. Nothing is confirmed.\n\nI put every update, with links to the videos, into a free weekly newsletter. Swipe through the carousel for the highlights, and download the full issue here:\nhttps://mrsobhani.uk/newsletter/\n\n#Claude #AI #DigitalMarketing #GoogleAds #SEO"
+}

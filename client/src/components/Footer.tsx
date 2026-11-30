@@ -17,6 +17,7 @@ const services = [
 const explore = [
   { name: "Portfolio", href: "/portfolio/" },
   { name: "Blog", href: "/blog/" },
+  { name: "Newsletter", href: "/newsletter/" },
   { name: "About", href: "/about/" },
   { name: "CV", href: "/cv/" },
   { name: "My book", href: "/book/" },

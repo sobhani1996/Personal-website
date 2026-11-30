@@ -6,7 +6,8 @@
 // Writes:
 //   client/public/newsletter/claude-this-week-<id>.pdf   download on mrsobhani.uk/newsletter/
 //   client/src/data/newsletterIssues.ts                  issue list for the page (rebuilt from every issue file)
-//   newsletter-out/claude-this-week-<id>-carousel.pdf    LinkedIn document post (1080 x 1350)
+//   newsletter-out/claude-this-week-<id>-carousel.pdf    LinkedIn document post (1080 x 1350), also copied to
+//                                                        client/public/newsletter/ so Upload-Post can fetch it
 //   newsletter-out/claude-this-week-<id>-slide-NN.png    slide previews
 //   newsletter-out/claude-this-week-<id>-linkedin.txt    LinkedIn post text
 //
@@ -60,6 +61,8 @@ try {
     await slides.evaluate(() => document.fonts.ready);
     const carouselPath = path.join(outDir, `claude-this-week-${id}-carousel.pdf`);
     await slides.pdf({ path: carouselPath, width: "1080px", height: "1350px", printBackground: true, margin: { top: "0", bottom: "0", left: "0", right: "0" } });
+    // Also published on the site, so Upload-Post can fetch it from a public URL for the LinkedIn post.
+    fs.copyFileSync(carouselPath, path.join(ROOT, "client/public/newsletter", `claude-this-week-${id}-carousel.pdf`));
     const els = await slides.$$(".slide");
     for (let i = 0; i < els.length; i++) {
       await els[i].screenshot({ path: path.join(outDir, `claude-this-week-${id}-slide-${String(i + 1).padStart(2, "0")}.png`) });

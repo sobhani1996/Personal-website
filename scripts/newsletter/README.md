@@ -19,10 +19,18 @@ as a carousel.
      and `post` fields;
    - runs `node scripts/newsletter/build.mjs <id>`;
    - checks the PDF and the slide previews in `newsletter-out/`;
-   - commits `issues/<id>.json`, `client/public/newsletter/claude-this-week-<id>.pdf`
+   - commits `issues/<id>.json`, both PDFs in `client/public/newsletter/`
+     (`claude-this-week-<id>.pdf` and `claude-this-week-<id>-carousel.pdf`)
      and `client/src/data/newsletterIssues.ts` to `main` and pushes. GitHub
      Actions deploys the site;
-   - sends Mori the carousel PDF and the LinkedIn post text. Mori posts it.
+   - once the deploy has succeeded, posts the carousel to Mori's LinkedIn with
+     the Upload-Post connector: `upload_document` with `user` "default",
+     `documentPathOrUrl` https://mrsobhani.uk/newsletter/claude-this-week-<id>-carousel.pdf,
+     `title` "Claude This Week, Issue N: <cover title>", `description` = the
+     post text and `linkedinVisibility` "PUBLIC". It runs the call first
+     without `confirmed` to get the preview, and with `confirmed: true` only
+     for the exact carousel and text Mori approved. Then it polls `get_status`
+     until the post is published.
 
 ## Build
 

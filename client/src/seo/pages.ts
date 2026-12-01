@@ -228,6 +228,15 @@ export const PAGES: PageSeo[] = [
     sitemap: { priority: "0.7", changefreq: "weekly" },
   },
   {
+    path: "/newsletter",
+    title: "Claude This Week: Free AI Newsletter for Marketers | Mori Sobhani",
+    description:
+      "A free weekly PDF on the past week's new Claude features and what they mean for Google Ads, Meta Ads, SEO, GA4, content and social media.",
+    crumb: "Newsletter",
+    pageType: "CollectionPage",
+    sitemap: { priority: "0.6", changefreq: "weekly" },
+  },
+  {
     path: "/story",
     title: "My Story: From Engineering to Paid Media | Mori Sobhani",
     description:

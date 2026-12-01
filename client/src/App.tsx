@@ -28,6 +28,7 @@ const TermsOfService = lazy(() => import("@/pages/TermsOfService"));
 const Storytelling = lazy(() => import("@/pages/Storytelling"));
 const BookLanding = lazy(() => import("@/pages/BookLanding"));
 const ClientBrief = lazy(() => import("@/pages/ClientBrief"));
+const Newsletter = lazy(() => import("@/pages/Newsletter"));
 
 // Keeps the title, description, canonical and structured data in sync with the
 // current page after client-side navigation. Blog posts set their own head.
@@ -68,6 +69,7 @@ function Routes() {
         <Route path={"/book"} component={BookLanding} />
         <Route path="/blog" component={Blog} />
         <Route path="/blog/:slug" component={BlogPost} />
+        <Route path="/newsletter" component={Newsletter} />
         <Route path="/contact" component={Contact} />
         <Route path="/brief" component={ClientBrief} />
         <Route path="/privacy-policy" component={PrivacyPolicy} />

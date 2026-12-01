@@ -34,11 +34,26 @@ const types = [
   },
 ];
 
-export default function WhoItsFor() {
+export default function WhoItsFor({
+  tone = "light",
+}: {
+  tone?: "light" | "dark";
+}) {
+  const dark = tone === "dark";
   return (
-    <section className="py-20 md:py-24 bg-white" aria-labelledby="who-heading">
-      <div className="container max-w-6xl">
+    <section
+      className={`relative overflow-hidden py-20 md:py-24 ${dark ? "bg-secondary" : "bg-white"}`}
+      aria-labelledby="who-heading"
+    >
+      {dark && (
+        <div
+          className="absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-primary/15 blur-3xl"
+          aria-hidden="true"
+        />
+      )}
+      <div className="container relative max-w-6xl">
         <SectionHeading
+          tone={tone}
           eyebrow="Who I work with"
           title={
             <span id="who-heading">Built for Shopify e-commerce stores</span>
@@ -49,14 +64,23 @@ export default function WhoItsFor() {
           {types.map(({ icon: Icon, title, text }) => (
             <div
               key={title}
-              className="rounded-3xl border border-gray-100 bg-background/60 p-7"
+              className={`rounded-3xl p-7 transition-colors ${dark ? "border border-white/10 bg-white/5 hover:bg-white/10" : "border border-gray-100 bg-background/60"}`}
             >
-              <Icon
-                className="mb-4 h-8 w-8 text-secondary"
-                aria-hidden="true"
-              />
-              <h3 className="mb-2 text-lg font-bold text-secondary">{title}</h3>
-              <p className="text-muted-foreground leading-relaxed">{text}</p>
+              <div
+                className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl ${dark ? "bg-primary text-primary-foreground" : "text-secondary"}`}
+              >
+                <Icon className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <h3
+                className={`mb-2 text-lg font-bold ${dark ? "text-white" : "text-secondary"}`}
+              >
+                {title}
+              </h3>
+              <p
+                className={`leading-relaxed ${dark ? "text-blue-100" : "text-muted-foreground"}`}
+              >
+                {text}
+              </p>
             </div>
           ))}
         </div>

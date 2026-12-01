@@ -1,6 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { COMMISSION_RANGE } from "@/content/offer";
-import { ArrowRight, CalendarCheck, Check } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarCheck,
+  Check,
+  LayoutGrid,
+  ShoppingBag,
+} from "lucide-react";
 import { Link } from "wouter";
 
 const trustPoints = [
@@ -9,46 +15,59 @@ const trustPoints = [
   "MSc Digital Marketing",
 ];
 
+// Faint blueprint grid behind the hero, fading out towards the edges.
+const gridTexture = {
+  backgroundImage:
+    "linear-gradient(to right, rgb(30 58 138 / 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgb(30 58 138 / 0.07) 1px, transparent 1px)",
+  backgroundSize: "44px 44px",
+};
+
 export default function Hero() {
   return (
-    <section className="relative w-full min-h-[90vh] flex items-center justify-center overflow-hidden pt-28 pb-16">
-      {/* Background Elements */}
-      <div className="absolute inset-0 z-0" aria-hidden="true">
+    <section className="relative w-full overflow-hidden pt-28 pb-20 lg:flex lg:min-h-[88vh] lg:items-center lg:pt-32">
+      {/* Background */}
+      <div className="absolute inset-0 -z-0" aria-hidden="true">
+        <div className="absolute -right-[10%] -top-[15%] h-[55vw] w-[55vw] rounded-full bg-primary/25 blur-[120px]" />
+        <div className="absolute -bottom-[20%] -left-[15%] h-[55vw] w-[55vw] rounded-full bg-blue-200/40 blur-[110px]" />
         <div
-          className="absolute top-[-10%] right-[-5%] w-[50vw] h-[50vw] bg-primary/20 rounded-full blur-[120px] opacity-60 animate-pulse"
-          style={{ animationDuration: "8s" }}
-        />
-        <div className="absolute bottom-[-10%] left-[-10%] w-[60vw] h-[60vw] bg-blue-200/30 rounded-full blur-[100px] opacity-50" />
-        <img
-          src="/images/soft-gradient-bg.png"
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-overlay"
+          className="absolute inset-0 [mask-image:radial-gradient(ellipse_at_30%_20%,black_25%,transparent_75%)]"
+          style={gridTexture}
         />
       </div>
 
-      <div className="container relative z-10 grid lg:grid-cols-2 gap-12 items-center">
-        {/* Text Content */}
+      <div className="container relative z-10 grid items-center gap-16 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
+        {/* Text */}
         <div className="space-y-7 text-center lg:text-left">
-          <div className="inline-flex items-center gap-2 rounded-full border border-secondary/10 bg-white/70 px-4 py-2 text-sm font-bold text-secondary shadow-sm backdrop-blur-sm">
-            <span
-              className="h-2 w-2 rounded-full bg-green-500"
-              aria-hidden="true"
-            />
+          <div className="inline-flex items-center gap-2 rounded-full border border-secondary/10 bg-white/80 px-4 py-2 text-sm font-bold text-secondary shadow-sm backdrop-blur-sm">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+            </span>
             E-commerce paid media · Portsmouth, UK
           </div>
 
-          <h1 className="text-4xl md:text-6xl lg:text-[4rem] font-extrabold tracking-tight text-secondary leading-[1.1]">
+          <h1 className="text-[2.3rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-secondary sm:text-6xl lg:text-[4.1rem]">
             E-commerce Google Ads & Meta Ads specialist for{" "}
-            <span className="relative whitespace-nowrap">
+            <span className="relative inline-block whitespace-nowrap">
               <span className="relative z-10">Shopify stores</span>
-              <span
-                className="absolute inset-x-0 bottom-1 h-4 bg-primary/70 -z-0 rounded"
+              <svg
+                className="absolute -bottom-2 left-0 h-[0.32em] w-full text-primary"
+                viewBox="0 0 300 18"
+                preserveAspectRatio="none"
                 aria-hidden="true"
-              />
+              >
+                <path
+                  d="M3 13 C 70 4, 200 2, 297 11"
+                  stroke="currentColor"
+                  strokeWidth="7"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+              </svg>
             </span>
           </h1>
 
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+          <p className="mx-auto max-w-2xl text-xl leading-relaxed text-muted-foreground lg:mx-0">
             Hi, I'm Mori Sobhani. I set up Google Ads or Meta Ads for your
             Shopify store <strong className="text-secondary">for free</strong>,
             then earn{" "}
@@ -59,77 +78,118 @@ export default function Hero() {
             ads pay.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+          <div className="flex flex-col justify-center gap-4 pt-2 sm:flex-row lg:justify-start">
             <Button
               asChild
               size="lg"
-              className="w-full sm:w-auto rounded-full px-8 h-14 text-lg font-bold shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all duration-300 bg-primary text-primary-foreground hover:bg-primary/90"
+              className="h-14 w-full rounded-full bg-primary px-8 text-lg font-bold text-primary-foreground shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/40 sm:w-auto"
             >
               <Link href="/contact/">
                 Book a free strategy call{" "}
-                <CalendarCheck className="ml-2 w-5 h-5" aria-hidden="true" />
+                <CalendarCheck className="ml-2 h-5 w-5" aria-hidden="true" />
               </Link>
             </Button>
             <Button
               asChild
               variant="outline"
               size="lg"
-              className="w-full sm:w-auto rounded-full px-8 h-14 text-lg bg-white/50 backdrop-blur-sm border-white/60 hover:bg-white/80 text-secondary"
+              className="group h-14 w-full rounded-full border-secondary/15 bg-white/70 px-8 text-lg text-secondary backdrop-blur-sm hover:bg-white sm:w-auto"
             >
               <Link href="/pricing/">
                 How pricing works{" "}
-                <ArrowRight className="ml-2 w-5 h-5" aria-hidden="true" />
+                <ArrowRight
+                  className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
               </Link>
             </Button>
           </div>
 
-          <ul className="flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2 pt-2 text-sm font-semibold text-secondary">
+          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 pt-2 text-sm font-semibold text-secondary lg:justify-start">
             {trustPoints.map(point => (
               <li key={point} className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-green-600" aria-hidden="true" />
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-green-100">
+                  <Check
+                    className="h-3.5 w-3.5 text-green-700"
+                    strokeWidth={3}
+                    aria-hidden="true"
+                  />
+                </span>
                 {point}
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Hero Image */}
-        <div className="relative flex justify-center pt-4 lg:pt-0">
-          <div className="relative w-[240px] h-[240px] sm:w-[360px] sm:h-[360px] lg:w-[480px] lg:h-[480px]">
-            {/* Decorative circles */}
-            <div
-              className="absolute inset-0 rounded-full border-2 border-white/40 scale-110 animate-[spin_20s_linear_infinite]"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute inset-0 rounded-full border border-primary/30 scale-125 animate-[spin_30s_linear_infinite_reverse]"
-              aria-hidden="true"
-            />
+        {/* Photo with e-commerce context around it */}
+        <div className="relative mx-auto w-full max-w-[330px] sm:max-w-[420px] lg:max-w-[470px]">
+          <div
+            className="absolute inset-0 translate-x-4 translate-y-4 rotate-3 rounded-[2.5rem] bg-secondary"
+            aria-hidden="true"
+          />
+          <div className="relative overflow-hidden rounded-[2.5rem] border-[6px] border-white shadow-2xl">
+            <picture>
+              <source srcSet="/images/mori-logo.webp" type="image/webp" />
+              <img
+                src="/images/mori-logo.jpg"
+                alt="Mori Sobhani, Google Ads and Meta Ads specialist based in Portsmouth"
+                width="500"
+                height="500"
+                fetchPriority="high"
+                className="aspect-square w-full object-cover"
+              />
+            </picture>
+          </div>
 
-            {/* Main Image Mask */}
-            <div className="w-full h-full rounded-full overflow-hidden border-8 border-white shadow-2xl relative z-10 group">
-              <picture>
-                <source srcSet="/images/mori-logo.webp" type="image/webp" />
-                <img
-                  src="/images/mori-logo.jpg"
-                  alt="Mori Sobhani, Google Ads and Meta Ads specialist based in Portsmouth"
-                  width="500"
-                  height="500"
-                  fetchPriority="high"
-                  className="w-full h-full object-cover scale-105 group-hover:scale-110 transition-transform duration-700 ease-in-out"
-                />
-              </picture>
+          {/* Real result: paid-channel sales doubled at Mud Pies */}
+          <div className="absolute -left-5 top-8 w-[10.5rem] rounded-2xl bg-white p-4 shadow-xl sm:-left-12 sm:w-48">
+            <p className="text-[11px] font-bold uppercase leading-tight tracking-wider text-muted-foreground">
+              Mud Pies · paid-channel sales
+            </p>
+            <div className="mt-3 flex items-end justify-between">
+              <div aria-hidden="true">
+                <div className="flex h-16 items-end gap-2 border-b-2 border-secondary/15">
+                  <div className="h-8 w-8 rounded-t-[5px] bg-secondary/20" />
+                  <div className="animate-bar-grow h-16 w-8 rounded-t-[5px] bg-primary" />
+                </div>
+                <div className="mt-1 flex gap-2 text-[10px] text-muted-foreground">
+                  <span className="w-8 text-center">Before</span>
+                  <span className="w-8 text-center">Now</span>
+                </div>
+              </div>
+              <p className="font-heading text-4xl font-extrabold leading-none text-secondary">
+                2x
+              </p>
             </div>
+          </div>
 
-            {/* Floating Badge */}
-            <div className="absolute bottom-0 right-4 sm:right-10 z-20 bg-white p-4 rounded-2xl shadow-xl">
-              <p className="text-xs text-muted-foreground font-bold uppercase tracking-wider">
-                Free setup
-              </p>
-              <p className="text-sm font-extrabold text-secondary">
-                Paid only on results
-              </p>
-            </div>
+          {/* Channels */}
+          <ul
+            className="absolute -right-3 top-[52%] space-y-3 sm:-right-10"
+            aria-label="Channels I manage"
+          >
+            <li className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-secondary shadow-lg">
+              <ShoppingBag
+                className="h-4 w-4 text-secondary"
+                aria-hidden="true"
+              />
+              Google Shopping
+            </li>
+            <li className="flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-secondary shadow-lg">
+              <LayoutGrid
+                className="h-4 w-4 text-secondary"
+                aria-hidden="true"
+              />
+              Meta catalogue ads
+            </li>
+          </ul>
+
+          {/* Offer badge */}
+          <div className="absolute -bottom-6 right-6 rounded-2xl bg-secondary px-5 py-3 text-white shadow-xl">
+            <p className="text-xs font-bold uppercase tracking-wider text-primary">
+              Free setup
+            </p>
+            <p className="text-sm font-extrabold">Paid only on results</p>
           </div>
         </div>
       </div>

@@ -196,7 +196,7 @@ export default function BookLanding() {
     <div className="min-h-screen bg-white text-slate-900 font-sans overflow-x-hidden">
       {/* Custom Styles for Book Landing */}
       <style dangerouslySetInnerHTML={{__html: `
-        .book-landing-font-display { font-family: 'Nunito', system-ui, sans-serif; }
+        .book-landing-font-display { font-family: var(--font-heading); }
         .book-landing-font-body { font-family: 'Lato', system-ui, sans-serif; }
         .book-landing-font-book { font-family: 'Lora', Georgia, serif; }
         
@@ -306,7 +306,7 @@ export default function BookLanding() {
         }
         
         .book-landing-dropcap::first-letter {
-          font-family: 'Nunito', system-ui, sans-serif;
+          font-family: var(--font-heading);
           font-weight: 900;
           font-size: 54px;
           float: left;
@@ -339,7 +339,7 @@ export default function BookLanding() {
         
         .book-landing-prompt-box .label {
           display: block;
-          font-family: 'Nunito', system-ui, sans-serif;
+          font-family: var(--font-heading);
           font-size: 10px;
           letter-spacing: 0.2em;
           font-weight: 800;

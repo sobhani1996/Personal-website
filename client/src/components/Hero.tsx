@@ -1,3 +1,4 @@
+import Highlight, { gridTexture } from "@/components/Highlight";
 import { Button } from "@/components/ui/button";
 import { COMMISSION_RANGE } from "@/content/offer";
 import {
@@ -14,13 +15,6 @@ const trustPoints = [
   "No monthly retainer",
   "MSc Digital Marketing",
 ];
-
-// Faint blueprint grid behind the hero, fading out towards the edges.
-const gridTexture = {
-  backgroundImage:
-    "linear-gradient(to right, rgb(30 58 138 / 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgb(30 58 138 / 0.07) 1px, transparent 1px)",
-  backgroundSize: "44px 44px",
-};
 
 export default function Hero() {
   return (
@@ -48,23 +42,7 @@ export default function Hero() {
 
           <h1 className="text-[2.3rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-secondary sm:text-6xl lg:text-[4.1rem]">
             E-commerce Google Ads & Meta Ads specialist for{" "}
-            <span className="relative inline-block whitespace-nowrap">
-              <span className="relative z-10">Shopify stores</span>
-              <svg
-                className="absolute -bottom-2 left-0 h-[0.32em] w-full text-primary"
-                viewBox="0 0 300 18"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3 13 C 70 4, 200 2, 297 11"
-                  stroke="currentColor"
-                  strokeWidth="7"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-              </svg>
-            </span>
+            <Highlight>Shopify stores</Highlight>
           </h1>
 
           <p className="mx-auto max-w-2xl text-xl leading-relaxed text-muted-foreground lg:mx-0">

@@ -69,10 +69,10 @@ export default function Navbar() {
           : "bg-transparent py-5"
       }`}
     >
-      <div className="container flex items-center justify-between gap-6">
+      <div className="container flex items-center justify-between gap-3 sm:gap-6">
         <Link
           href="/"
-          className="text-xl md:text-2xl font-extrabold tracking-tight text-secondary flex items-center gap-3 group"
+          className="text-xl md:text-2xl font-extrabold tracking-tight text-secondary flex items-center gap-2.5 sm:gap-3 group"
         >
           <img
             src="/images/logo-96.png"
@@ -83,7 +83,7 @@ export default function Navbar() {
           />
           <span className="flex flex-col leading-none">
             Mori Sobhani
-            <span className="mt-1 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+            <span className="mt-1 text-[10px] min-[360px]:text-[11px] font-bold uppercase tracking-wide min-[360px]:tracking-wider text-muted-foreground">
               Google & Meta Ads for Shopify
             </span>
           </span>

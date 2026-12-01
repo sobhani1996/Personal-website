@@ -1,6 +1,8 @@
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
+import Highlight from "@/components/Highlight";
 import Navbar from "@/components/Navbar";
+import PageHero from "@/components/PageHero";
 import {
   CALCULATOR_HREF,
   COMMISSION_RANGE,
@@ -21,24 +23,21 @@ export default function Contact() {
   return (
     <div className="min-h-screen flex flex-col bg-background selection:bg-primary/30">
       <Navbar />
-      <main className="flex-grow pt-32 pb-16">
+      <main className="flex-grow pb-16">
+        <PageHero
+          eyebrow="Contact"
+          title={
+            <>
+              Let's talk about your <Highlight>Shopify ads</Highlight>
+            </>
+          }
+          intro="Send me a message or book a free 30-minute strategy call. No obligation: we'll look at whether Google Ads or Meta Ads can bring your Shopify store profitable sales."
+        />
         <div className="container max-w-6xl">
-          {/* Header */}
-          <div className="text-center mb-16 space-y-4">
-            <h1 className="text-4xl md:text-6xl font-extrabold text-secondary tracking-tight">
-              Let's talk about your Shopify ads
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Send me a message or book a free 30-minute strategy call. No
-              obligation: we'll look at whether Google Ads or Meta Ads can bring
-              your Shopify store profitable sales.
-            </p>
-          </div>
-
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start mb-12">
             <ContactForm />
             {/* Calendar */}
-            <div className="bg-white p-4 rounded-3xl shadow-sm border border-gray-100 ">
+            <div className="bg-white p-4 rounded-3xl shadow-sm border border-gray-100">
               <h2 className="px-4 pt-4 text-2xl font-bold text-secondary">
                 Pick a time that suits you
               </h2>
@@ -96,11 +95,8 @@ export default function Contact() {
 
                 <div className="space-y-6">
                   <div className="flex items-start space-x-4">
-                    <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                      <Phone
-                        className="w-5 h-5 text-secondary"
-                        aria-hidden="true"
-                      />
+                    <div className="w-11 h-11 rounded-xl bg-secondary text-primary flex items-center justify-center flex-shrink-0">
+                      <Phone className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div>
                       <p className="text-sm font-medium text-muted-foreground mb-1">
@@ -116,11 +112,8 @@ export default function Contact() {
                   </div>
 
                   <div className="flex items-start space-x-4">
-                    <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                      <MessageCircle
-                        className="w-5 h-5 text-secondary"
-                        aria-hidden="true"
-                      />
+                    <div className="w-11 h-11 rounded-xl bg-secondary text-primary flex items-center justify-center flex-shrink-0">
+                      <MessageCircle className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div>
                       <p className="text-sm font-medium text-muted-foreground mb-1">
@@ -138,11 +131,8 @@ export default function Contact() {
                   </div>
 
                   <div className="flex items-start space-x-4">
-                    <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                      <Mail
-                        className="w-5 h-5 text-secondary"
-                        aria-hidden="true"
-                      />
+                    <div className="w-11 h-11 rounded-xl bg-secondary text-primary flex items-center justify-center flex-shrink-0">
+                      <Mail className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div>
                       <p className="text-sm font-medium text-muted-foreground mb-1">
@@ -151,13 +141,13 @@ export default function Contact() {
                       <div className="space-y-1">
                         <a
                           href={`mailto:${CONTACT.email}`}
-                          className="block text-lg font-semibold text-secondary hover:underline"
+                          className="block text-lg font-semibold text-secondary [overflow-wrap:anywhere] hover:underline"
                         >
                           {CONTACT.email}
                         </a>
                         <a
                           href={`mailto:${CONTACT.emailAlt}`}
-                          className="block text-lg font-semibold text-secondary hover:underline"
+                          className="block text-lg font-semibold text-secondary [overflow-wrap:anywhere] hover:underline"
                         >
                           {CONTACT.emailAlt}
                         </a>
@@ -166,11 +156,8 @@ export default function Contact() {
                   </div>
 
                   <div className="flex items-start space-x-4">
-                    <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
-                      <MapPin
-                        className="w-5 h-5 text-secondary"
-                        aria-hidden="true"
-                      />
+                    <div className="w-11 h-11 rounded-xl bg-secondary text-primary flex items-center justify-center flex-shrink-0">
+                      <MapPin className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div>
                       <p className="text-sm font-medium text-muted-foreground mb-1">

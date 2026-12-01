@@ -118,7 +118,7 @@ export default function PricingModel({
               <Button
                 asChild
                 variant="link"
-                className="mt-2 h-auto p-0 text-base font-bold text-secondary underline-offset-4"
+                className="mt-2 h-auto whitespace-normal p-0 text-left text-base font-bold text-secondary underline-offset-4"
               >
                 <Link href="/pricing/">
                   See exactly how pricing works{" "}

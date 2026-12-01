@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Check,
   Infinity as MetaIcon,
-  Search,
   ShoppingBag,
 } from "lucide-react";
 import { Link } from "wouter";
@@ -22,6 +21,14 @@ const services = [
       "Purchase tracking through Shopify's Google & YouTube app",
     ],
     cta: "Google Ads for Shopify stores",
+    image: {
+      webp: "/images/services/google-ads-shopify.webp",
+      srcSet: undefined,
+      jpg: "/images/services/google-ads-shopify.jpg",
+      width: 678,
+      height: 452,
+      alt: "Shopify and Google Ads: a Shopify store on a laptop with rising sales charts",
+    },
   },
   {
     href: "/meta-ads-management/",
@@ -35,6 +42,15 @@ const services = [
       "Meta Pixel and Conversions API through Shopify",
     ],
     cta: "Meta Ads for Shopify stores",
+    image: {
+      webp: "/images/services/meta-ads-shopify.webp",
+      srcSet:
+        "/images/services/meta-ads-shopify-680.webp 680w, /images/services/meta-ads-shopify.webp 1200w",
+      jpg: "/images/services/meta-ads-shopify.jpg",
+      width: 1200,
+      height: 800,
+      alt: "Shopify and Meta Ads: a Shopify store on a laptop and a Facebook and Instagram shop ad on a phone",
+    },
   },
 ];
 
@@ -54,12 +70,31 @@ export default function ServicesOverview({
       <div className="container max-w-6xl">
         <SectionHeading eyebrow={eyebrow} title={title} intro={intro} />
         <div className="grid gap-8 md:grid-cols-2">
-          {services.map(({ icon: Icon, dark, ...s }) => (
+          {services.map(({ icon: Icon, dark, image, ...s }) => (
             <article
               key={s.href}
               className={`group flex flex-col overflow-hidden rounded-[2rem] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${dark ? "bg-secondary text-white" : "border border-gray-100 bg-white"}`}
             >
-              {dark ? <FeedSketch /> : <ShoppingSketch />}
+              <div
+                className={`aspect-[3/2] overflow-hidden border-b ${dark ? "border-white/10" : "border-gray-100"}`}
+              >
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcSet={image.srcSet ?? image.webp}
+                    sizes="(min-width: 1152px) 560px, (min-width: 768px) 50vw, 100vw"
+                  />
+                  <img
+                    src={image.jpg}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  />
+                </picture>
+              </div>
               <div className="flex flex-1 flex-col p-8 md:p-10">
                 <div
                   className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl ${dark ? "bg-primary text-primary-foreground" : "bg-secondary text-primary"}`}
@@ -114,66 +149,5 @@ export default function ServicesOverview({
         </div>
       </div>
     </section>
-  );
-}
-
-/** Decorative sketch of Google Shopping results. */
-function ShoppingSketch() {
-  return (
-    <div
-      className="relative border-b border-gray-100 bg-background/70 px-8 pt-8 md:px-10"
-      aria-hidden="true"
-    >
-      <div className="mb-4 flex items-center gap-2 rounded-full bg-white px-4 py-2.5 shadow-sm">
-        <Search className="h-4 w-4 text-muted-foreground" />
-        <div className="h-2.5 w-40 rounded-full bg-gray-200" />
-      </div>
-      <div className="grid grid-cols-3 gap-3">
-        {[0, 1, 2].map(i => (
-          <div
-            key={i}
-            className="rounded-t-2xl bg-white p-3 pb-4 shadow-sm transition-transform duration-500 group-hover:-translate-y-1"
-            style={{ transitionDelay: `${i * 60}ms` }}
-          >
-            <div
-              className={`mb-3 aspect-square rounded-xl ${i === 1 ? "bg-primary/40" : "bg-secondary/10"}`}
-            />
-            <div className="mb-2 h-2 w-4/5 rounded-full bg-gray-200" />
-            <div className="h-2.5 w-1/2 rounded-full bg-secondary/70" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** Decorative sketch of a Facebook/Instagram feed ad. */
-function FeedSketch() {
-  return (
-    <div
-      className="relative border-b border-white/10 bg-white/5 px-8 pt-8 md:px-10"
-      aria-hidden="true"
-    >
-      <div className="mx-auto max-w-xs rounded-t-2xl bg-white p-4 shadow-lg transition-transform duration-500 group-hover:-translate-y-1">
-        <div className="mb-3 flex items-center gap-2">
-          <div className="h-7 w-7 rounded-full bg-primary" />
-          <div className="space-y-1.5">
-            <div className="h-2 w-20 rounded-full bg-gray-300" />
-            <div className="h-1.5 w-12 rounded-full bg-gray-200" />
-          </div>
-        </div>
-        <div className="mb-3 grid grid-cols-3 gap-1.5">
-          <div className="aspect-square rounded-lg bg-secondary/15" />
-          <div className="aspect-square rounded-lg bg-primary/40" />
-          <div className="aspect-square rounded-lg bg-secondary/15" />
-        </div>
-        <div className="flex items-center justify-between rounded-lg bg-gray-100 px-3 py-2">
-          <div className="h-2 w-16 rounded-full bg-gray-300" />
-          <div className="rounded-md bg-secondary px-2.5 py-1 text-[10px] font-bold text-white">
-            Shop now
-          </div>
-        </div>
-      </div>
-    </div>
   );
 }

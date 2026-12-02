@@ -38,7 +38,7 @@ as a carousel.
 node scripts/newsletter/build.mjs 2026-w48
 ```
 
-Needs Node 20+ and Playwright with Chromium. The fonts (Nunito and Lato, SIL
+Needs Node 20+ and Playwright with Chromium. The fonts (Bricolage Grotesque and Lato, SIL
 Open Font License) are in `fonts/`. The script writes:
 
 | File | What it is |

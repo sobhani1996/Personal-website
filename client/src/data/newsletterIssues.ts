@@ -32,6 +32,6 @@ export const newsletterIssues: NewsletterIssue[] = [
     ],
     "pdf": "/newsletter/claude-this-week-2026-w48.pdf",
     "pages": 4,
-    "sizeKb": 96
+    "sizeKb": 97
   }
 ];

@@ -6,6 +6,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import CookieConsent from "@/components/CookieConsent";
 import { Route, Router as WouterRouter, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
+import { SHOW_FREELANCE_OFFER } from "./content/visibility";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { applyHead } from "./seo/head";
 import { headForPath, headForPage, NOT_FOUND_SEO } from "./seo/pages";
@@ -14,12 +15,6 @@ const About = lazy(() => import("@/pages/About"));
 const Blog = lazy(() => import("@/pages/Blog"));
 const BlogPost = lazy(() => import("@/pages/BlogPost"));
 const Contact = lazy(() => import("@/pages/Contact"));
-const Services = lazy(() => import("@/pages/Services"));
-const GoogleAds = lazy(() => import("@/pages/GoogleAds"));
-const MetaAds = lazy(() => import("@/pages/MetaAds"));
-const Consultancy = lazy(() => import("@/pages/Consultancy"));
-const RoasCalculator = lazy(() => import("@/pages/RoasCalculator"));
-const Pricing = lazy(() => import("@/pages/Pricing"));
 const CV = lazy(() => import("@/pages/CV"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 const Portfolio = lazy(() => import("@/pages/Portfolio"));
@@ -27,8 +22,33 @@ const PrivacyPolicy = lazy(() => import("@/pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("@/pages/TermsOfService"));
 const Storytelling = lazy(() => import("@/pages/Storytelling"));
 const BookLanding = lazy(() => import("@/pages/BookLanding"));
-const ClientBrief = lazy(() => import("@/pages/ClientBrief"));
 const Newsletter = lazy(() => import("@/pages/Newsletter"));
+
+// Pages that sell the freelance offer. While it's switched off they aren't
+// loaded at all, so they 404 and their code stays out of the published files.
+const offerRoutes = SHOW_FREELANCE_OFFER
+  ? [
+      { path: "/services", page: lazy(() => import("@/pages/Services")) },
+      {
+        path: "/google-ads-management",
+        page: lazy(() => import("@/pages/GoogleAds")),
+      },
+      {
+        path: "/meta-ads-management",
+        page: lazy(() => import("@/pages/MetaAds")),
+      },
+      {
+        path: "/digital-marketing-consultancy",
+        page: lazy(() => import("@/pages/Consultancy")),
+      },
+      { path: "/pricing", page: lazy(() => import("@/pages/Pricing")) },
+      {
+        path: "/roas-calculator",
+        page: lazy(() => import("@/pages/RoasCalculator")),
+      },
+      { path: "/brief", page: lazy(() => import("@/pages/ClientBrief")) },
+    ]
+  : [];
 
 // Keeps the title, description, canonical and structured data in sync with the
 // current page after client-side navigation. Blog posts set their own head.
@@ -53,15 +73,9 @@ function Routes() {
     >
       <Switch>
         <Route path={"/"} component={Home} />
-        <Route path={"/services"} component={Services} />
-        <Route path={"/google-ads-management"} component={GoogleAds} />
-        <Route path={"/meta-ads-management"} component={MetaAds} />
-        <Route
-          path={"/digital-marketing-consultancy"}
-          component={Consultancy}
-        />
-        <Route path={"/pricing"} component={Pricing} />
-        <Route path={"/roas-calculator"} component={RoasCalculator} />
+        {offerRoutes.map(r => (
+          <Route key={r.path} path={r.path} component={r.page} />
+        ))}
         <Route path={"/about"} component={About} />
         <Route path={"/cv"} component={CV} />
         <Route path={"/portfolio"} component={Portfolio} />
@@ -71,7 +85,6 @@ function Routes() {
         <Route path="/blog/:slug" component={BlogPost} />
         <Route path="/newsletter" component={Newsletter} />
         <Route path="/contact" component={Contact} />
-        <Route path="/brief" component={ClientBrief} />
         <Route path="/privacy-policy" component={PrivacyPolicy} />
         <Route path="/terms-of-service" component={TermsOfService} />
         {/* Final fallback route */}

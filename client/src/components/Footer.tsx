@@ -1,4 +1,5 @@
 import { CONTACT, COMMISSION_RANGE } from "@/content/offer";
+import { CURRENT_ROLE, SHOW_FREELANCE_OFFER } from "@/content/visibility";
 import { Instagram, Linkedin } from "lucide-react";
 import { Link } from "wouter";
 
@@ -28,7 +29,9 @@ export default function Footer() {
   return (
     <footer className="bg-secondary text-white pt-20 pb-10 rounded-t-[3rem] mt-10">
       <div className="container">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
+        <div
+          className={`grid md:grid-cols-2 gap-12 mb-16 ${SHOW_FREELANCE_OFFER ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}
+        >
           <div className="lg:col-span-2">
             <Link
               href="/"
@@ -45,27 +48,39 @@ export default function Footer() {
               Mori Sobhani
             </Link>
             <p className="text-blue-100 max-w-sm leading-relaxed">
-              E-commerce Google Ads and Meta Ads specialist for Shopify stores,
-              based in Portsmouth, UK. Free campaign setup, then I earn{" "}
-              {COMMISSION_RANGE} of the conversion value your ads bring in.
+              {SHOW_FREELANCE_OFFER ? (
+                <>
+                  E-commerce Google Ads and Meta Ads specialist for Shopify
+                  stores, based in Portsmouth, UK. Free campaign setup, then I
+                  earn {COMMISSION_RANGE} of the conversion value your ads bring
+                  in.
+                </>
+              ) : (
+                <>
+                  {CURRENT_ROLE.title} specialising in e-commerce, Google Ads
+                  and Meta Ads. Based in Portsmouth, UK.
+                </>
+              )}
             </p>
           </div>
 
-          <div>
-            <h2 className="font-bold text-lg mb-6">Services</h2>
-            <ul className="space-y-4">
-              {services.map(l => (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className="text-blue-100 hover:text-primary transition-colors"
-                  >
-                    {l.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {SHOW_FREELANCE_OFFER && (
+            <div>
+              <h2 className="font-bold text-lg mb-6">Services</h2>
+              <ul className="space-y-4">
+                {services.map(l => (
+                  <li key={l.href}>
+                    <Link
+                      href={l.href}
+                      className="text-blue-100 hover:text-primary transition-colors"
+                    >
+                      {l.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div>
             <h2 className="font-bold text-lg mb-6">Explore</h2>

@@ -86,7 +86,7 @@ const config: ChannelConfig = {
   proof: {
     eyebrow: "E-commerce case study · Mud Pies, UK online shop",
     title: "Paid-channel sales doubled",
-    text: "As Paid Media Specialist at Mud Pies since February 2026, I run their Google Ads alongside Meta Ads and Microsoft Ads (Bing). Sales from paid channels have doubled. Earlier, for online fashion shop Aftabgardoon, Google Ads and SEO work grew conversions by 500%.",
+    text: "As Digital Marketing Manager at Mud Pies since February 2026, I run their Google Ads alongside Meta Ads and Microsoft Ads (Bing). Sales from paid channels have doubled. Earlier, for online fashion shop Aftabgardoon, Google Ads and SEO work grew conversions by 500%.",
     stat: "2x",
     statLabel: "paid-channel sales",
   },

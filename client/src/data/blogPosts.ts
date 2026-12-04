@@ -1,4 +1,6 @@
 import { curate, isListed } from "./blogCuration";
+import { SHOW_FREELANCE_OFFER } from "@/content/visibility";
+import { offerPosts } from "./offerPosts";
 import { paidAdsPosts } from "./paidAdsPosts";
 
 export interface BlogPost {
@@ -324,20 +326,6 @@ const archivePosts: BlogPost[] = [
   },
 
   {
-    id: 1,
-    slug: "roi-hiring-freelance-digital-marketer",
-    title: "The True ROI of Hiring a Freelance Digital Marketer for Your Small Business",
-    excerpt: "Discover the true ROI of hiring a freelance digital marketer for your small business, from time saved to sharper, data-driven campaigns.",
-    category: "Digital Marketing",
-    date: "Mar 23, 2026",
-    readTime: "5 min read",
-    author: "Mori Sobhani",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310419663031747991/Y3kw537GjyvvS43ZN9JMcY/0_KVqEqiBH3AyL8DtmZvOGts_1774535406702_na1fn_L2hvbWUvdWJ1bnR1L2Jsb2dfcG9zdF8xX3JvaQ_5892d86f.png",
-    content: `
-<html><body><p>In today's competitive digital landscape, small businesses are constantly seeking ways to maximize their marketing ROI. While the temptation to handle marketing in-house—often referred to as DIY marketing—can be strong, it frequently leads to hidden costs and diminished returns. The primary issue with DIY marketing is the significant time investment it demands from business owners. A <a href='https://www.hbr.org' target='_blank' rel='noopener noreferrer' className='text-primary hover:underline'>2021 study</a> by the Harvard Business Review revealed that small business owners spend, on average, 20 hours per week on marketing activities. This is valuable time that could be better spent on core business functions. Instead of focusing on product development, customer service, or business expansion, owners are immersed in tasks for which they may lack specialized expertise.</p><p>Furthermore, DIY marketing often leads to <strong>missed opportunities</strong> and suboptimal campaign performance. Without a deep understanding of digital marketing nuances, such as search engine optimization (SEO), paid advertising strategies, or advanced analytics, campaigns may fail to reach the right audience, generate quality leads, or convert effectively. Research indicates that <a href='https://www.mckinsey.com' target='_blank' rel='noopener noreferrer' className='text-primary hover:underline'>effective digital marketing strategies</a> are crucial for Small and Medium-sized Enterprises (SMEs) to enhance their performance and achieve stronger economic results. A lack of specialized knowledge can result in inefficient ad spend, poor content engagement, and a failure to adapt to the rapidly evolving digital landscape, ultimately costing the business more in lost revenue than the perceived savings.</p><h3>Freelancer vs. Agency: Which is Right for You?</h3><p>When considering external marketing support, small businesses typically weigh two primary options: hiring a freelance digital marketer or engaging a full-service agency. While both have their merits, the choice often hinges on specific business needs, budget, and the desire for personalized attention. Agencies, with their larger teams and broader range of services, can offer comprehensive solutions. However, they often come with a higher price tag and a more standardized approach, which might not always align with the unique, agile needs of a small business. As noted in <a href='https://www.journalofmarketing.org' target='_blank' rel='noopener noreferrer' className='text-primary hover:underline'>industry discussions</a>, agencies can quickly consume a significant portion of a marketing budget.</p><p>Freelancers typically specialize in specific areas, offering deep expertise without the overheads associated with larger agencies. This allows for more flexible engagement models, tailored strategies, and a direct, one-on-one working relationship. A freelancer can quickly adapt to changing market conditions and business priorities, providing focused support that directly addresses immediate needs. This personalized approach ensures that marketing efforts are not just executed but are strategically aligned with the business's specific goals, fostering a more efficient and effective use of marketing spend.</p><h3>How a Digital Marketing Expert Drives Measurable ROI</h3><p>To truly achieve a positive ROI from digital marketing, it's essential to move beyond generic tactics and embrace a strategic, data-driven approach. A seasoned <a href='/about/' className='text-primary hover:underline'>digital marketing expert</a> brings this critical perspective to the table. <strong>Strategic alignment with business goals</strong> is the foundation of any successful marketing initiative. This involves clearly defining objectives, identifying target audiences, and developing a marketing roadmap that directly supports overall business growth. For SMEs, digital marketing is essential for effectiveness, driving digital transformation, and leading to stronger economic results and an enlarged market presence.</p><p>Furthermore, a good freelancer relies on <strong>data-driven campaign optimisation</strong>. This means continuously monitoring key performance indicators (KPIs), analyzing campaign data, and making informed adjustments to improve results. Metrics such as conversion rates, customer acquisition cost (CAC), return on advertising spend (ROAS), and customer lifetime value (CLV) are pivotal in assessing campaign effectiveness. By meticulously tracking these metrics, a good marketer ensures that marketing budgets are allocated efficiently, campaigns are refined for maximum impact, and strategies are continuously optimized to deliver the best possible return. This rigorous approach transforms marketing from a speculative expense into a quantifiable investment with clear, measurable outcomes.</p><h3>Final Thoughts</h3><p>Investing in a freelance <a href='/about/' className='text-primary hover:underline'>digital marketing expert</a> is not merely an expense; it's a strategic decision that can unlock significant growth for your small business. By avoiding the hidden costs of DIY marketing and leveraging the focused expertise and agility of a freelancer, you can achieve a far greater return on your marketing investment.</p></body></html>
-    `
-  },
-  {
     id: 2,
     slug: "mastering-local-seo-google-business-profile",
     title: "Mastering Local SEO: How to Optimise Your Google Business Profile",
@@ -382,8 +370,6 @@ const archivePosts: BlogPost[] = [
 <h3>Why Local SEO Needs Ongoing Attention</h3>
 
 <p>While the principles of Local SEO might seem straightforward, the algorithms are constantly evolving. Staying ahead requires continuous monitoring, adaptation, and a deep understanding of Google\'s ranking factors. Many businesses, unfortunately, don\'t optimize for local search, with <a href=\'https://www.semrush.com/blog/local-seo-statistics/\' target=\'_blank\' rel=\'noopener noreferrer\' className=\'text-primary hover:underline\'>only about <strong>30% having a local SEO plan in place</strong></a>. This presents a significant opportunity for those who invest in it.</p>
-
-<p>I help small business owners not only optimise their Google Business Profile but also develop a holistic local SEO strategy that integrates with their broader marketing efforts. Don\'t let your competitors capture your local customers.</p>
     `
   },
   {
@@ -466,7 +452,7 @@ const archivePosts: BlogPost[] = [
     image: "https://d2xsxph8kpxj0f.cloudfront.net/310419663031747991/Y3kw537GjyvvS43ZN9JMcY/5_AMHI2t92UiYyXxfh8ECjRQ_1774535445998_na1fn_L2hvbWUvdWJ1bnR1L2NvbnRlbnRfbWFya2V0aW5nX2NvbnZlcnRz_9a53f480.png",
     content: `
 <h2>Content Marketing That Converts: Beyond Just Writing Blog Posts</h2>
-<p>In today's crowded digital landscape, simply creating content isn't enough. To truly stand out and drive tangible business results, your content marketing needs to convert. This means moving beyond a scattergun approach to <a href="/services/" className="text-primary hover:underline">content creation</a> and embracing a strategic methodology that aligns with your business objectives and, crucially, your customer's journey. The goal isn't just to generate views, but to cultivate engagement that leads to action.</p>
+<p>In today's crowded digital landscape, simply creating content isn't enough. To truly stand out and drive tangible business results, your content marketing needs to convert. This means moving beyond a scattergun approach to content creation and embracing a strategic methodology that aligns with your business objectives and, crucially, your customer's journey. The goal isn't just to generate views, but to cultivate engagement that leads to action.</p>
 
 <h3>The Difference Between Content and Strategic Content</h3>
 <p>Many businesses fall into the trap of producing a high volume of content without a clear purpose. They write blog posts, create social media updates, and share infographics, but often see minimal return on their investment. This is where the distinction between mere content and <strong>strategic content</strong> becomes critical. Strategic content is meticulously planned, designed to address specific audience needs at particular stages of their decision-making process, and engineered to guide them towards a desired outcome.</p>
@@ -820,42 +806,6 @@ const archivePosts: BlogPost[] = [
 <h2>Maximising Local Impact with Hyper-Targeted Ads</h2><p>In today's competitive marketplace, local businesses often struggle to make their marketing budgets count. The traditional approach of broad advertising, while seemingly reaching a wider audience, frequently leads to wasted spend and irrelevant impressions. The key to local business growth lies not in casting a wide net, but in precise, strategic targeting.</p><h3>The Problem with Broad Advertising for Local Businesses</h3><p>Many small businesses fall into the trap of broad advertising, hoping to capture as many eyes as possible. However, this often results in significant inefficiencies. Imagine a local bakery advertising across an entire state; a large portion of that advertising budget would be spent reaching individuals who are simply too far away to become customers. This leads to <strong>wasted spend and irrelevant impressions</strong>, diluting the effectiveness of marketing efforts. According to a <a href='https://www.entrepreneur.com' target='_blank' rel='noopener noreferrer' className='text-primary hover:underline'>study highlighted by Entrepreneur.com</a>, brands can transform their advertising from a "megaphone into a meaningful conversation" by embracing local-at-scale strategies, directly addressing the inefficiencies of broad targeting.</p><h3>The Power of Geo-Targeting and Geofencing</h3><p>The solution to this challenge lies in <strong>hyper-targeted local ads</strong>, specifically through geo-targeting and geofencing. Geo-targeting allows businesses to deliver advertisements to consumers within a defined geographical area, ensuring that marketing messages reach potential customers who are physically close to the business. Geofencing takes this a step further, creating a virtual perimeter around a specific location and triggering ads when a mobile device enters or exits that area. This capability ensures <strong>reaching customers exactly where they are</strong>, at the moment they are most likely to engage. <a href='https://www.igi-global.com' target='_blank' rel='noopener noreferrer' className='text-primary hover:underline'>Research by IGI Global</a> emphasizes that geo-targeted marketing enables firms to focus on customers in specific locations, enhancing customer experience and driving local business. These techniques make every advertising pound work harder for local businesses.</p><h3>Crafting Ad Copy That Resonates Locally</h3><p>Effective hyper-targeted advertising goes beyond just location; it also involves <strong>crafting ad copy that resonates locally</strong>. This means understanding the unique culture, language, and community ties of the target area. For instance, an ad for a restaurant in a specific neighborhood might highlight local landmarks or community events, making the message more personal and relatable. Leveraging local culture and community ties builds a stronger connection with the audience, fostering trust and encouraging engagement. Tailor messages to reflect local nuances, transforming generic ads into compelling local narratives.</p><h3>Getting More From Your Local Ad Spend</h3><p>For small business owners, navigating the complexities of digital advertising can be daunting. The goal is always to maximize return on investment and minimize wasted ad spend. By focusing on hyper-targeted local ads, businesses can achieve higher conversion rates and better customer experiences. <a href='https://www.postaffiliatepro.com' target='_blank' rel='noopener noreferrer' className='text-primary hover:underline'>PostAffiliatePro.com</a> notes that geotargeting can increase conversions by up to 400% for small businesses by helping them reach local customers and reduce ad waste.</p>
     `
   },
-  {
-    id: 20,
-    slug: "how-to-choose-right-digital-marketing-freelancer",
-    title: "How to Choose the Right Digital Marketing Freelancer",
-    excerpt: "Learn how to choose the right digital marketing freelancer for your business, including the key questions to ask and the red flags to avoid.",
-    category: "Freelance Guide",
-    date: "Mar 4, 2026",
-    readTime: "6 min read",
-    author: "Mori Sobhani",
-    image: "https://d2xsxph8kpxj0f.cloudfront.net/310419663031747991/Y3kw537GjyvvS43ZN9JMcY/19_VYuRUpVBukXaOuKeBqY6wT_1774535390512_na1fn_L2hvbWUvdWJ1bnR1L2RpZ2l0YWxfbWFya2V0aW5nX2ZyZWVsYW5jZXJfaWQyMA_b9cf7252.png",
-    content: `
-<h2>Identifying Your Specific Marketing Needs</h2>
-<p>Before embarking on the search for a digital marketing freelancer, the most crucial first step is to clearly define your business's specific marketing needs and objectives. This isn't just about wanting \'more sales' or \'better online presence'; it's about understanding the granular details of what you aim to achieve and why. A well-defined goal acts as a compass, guiding both your selection process and the freelancer's strategy.</p>
-<p>To effectively identify your needs, consider conducting a thorough internal audit. What are your current marketing strengths and weaknesses? Where are your competitors excelling, and where are they falling short? a <a href=\'https://www.ama.org/journals/journal-of-marketing-research/\' target=\'_blank\' rel=\'noopener noreferrer\' className=\'text-primary hover:underline\'>study published in the <em>Journal of Marketing Research</em></a> emphasizes that a deep understanding of market dynamics and customer behavior is foundational to any successful marketing initiative. This involves analyzing your target audience, understanding their pain points, and identifying the channels where they are most active. For small businesses, this initial self-assessment can feel daunting, but it's an investment that pays dividends by ensuring you hire a freelancer whose expertise directly aligns with your most pressing challenges.</p>
-
-<h2>Key Questions to Ask During the Interview</h2>
-<p>Once you have a clear picture of your needs, the interview process becomes a strategic conversation rather than a fishing expedition. Asking the right questions will help you discern genuine expertise from empty promises. Focus on three core areas: strategy, reporting, and past results.</p>
-<ul>
-    <li><strong>Strategy:</strong> Ask candidates to walk you through their proposed approach for your specific goals. For instance, if your goal is lead generation, how would they leverage SEO, content marketing, or paid advertising? A skilled freelancer won't offer a one-size-fits-all solution but will tailor their strategy to your unique business context. Inquire about their process for developing a strategy and how they adapt it based on performance.</li>
-    <li><strong>Reporting and Communication:</strong> Transparency is paramount. How often will they report on progress, and what metrics will they prioritize? Will you receive regular updates, and how will communication be handled? According to a <a href=\'https://www.hubspot.com/\' target=\'_blank\' rel=\'noopener noreferrer\' className=\'text-primary hover:underline\'>HubSpot report on marketing effectiveness</a>, clear communication and consistent reporting are key indicators of a productive client-freelancer relationship.</li>
-    <li><strong>Past Results and Experience:</strong> Request case studies or examples of their work, particularly with businesses similar to yours. Don't just look at the numbers; ask about the challenges they faced and how they overcame them. A reputable freelancer will be able to articulate their impact and demonstrate a clear return on investment for their previous clients.</li>
-</ul>
-
-<h2>Red Flags to Watch Out For</h2>
-<p>While seeking a digital marketing freelancer, it's equally important to be aware of potential red flags that could signal a problematic partnership. Be cautious when encountering certain behaviors or claims.</p>
-<ul>
-    <li><strong>Guarantees of Overnight Success:</strong> Digital marketing is a marathon, not a sprint. Any freelancer promising instant results or guaranteed top rankings in a short period should be viewed with skepticism. Sustainable growth takes time, strategic effort, and continuous optimization. As a <a href=\'https://hbr.org/\' target=\'_blank\' rel=\'noopener noreferrer\' className=\'text-primary hover:underline\'>Harvard Business Review article on marketing effectiveness</a> points out, realistic expectations are crucial for long-term success in digital campaigns.</li>
-    <li><strong>Lack of Transparency:</strong> Be wary of freelancers who are vague about their processes, pricing, or how they measure success. A trustworthy expert will be open and honest about their methods, potential challenges, and the resources required. If they avoid direct answers or seem unwilling to share details, it's a significant warning sign.</li>
-    <li><strong>One-Size-Fits-All Packages:</strong> As noted in <a href=\'https://www.reddit.com/\' target=\'_blank\' rel=\'noopener noreferrer\' className=\'text-primary hover:underline\'>discussions on platforms like Reddit</a>, freelancers offering rigid, pre-packaged solutions without first understanding your unique business needs might not be the right fit. Effective digital marketing is customized, not templated.</li>
-</ul>
-
-<h2>Final Thoughts</h2>
-<p>Choosing the right digital marketing freelancer is a strategic decision that can significantly impact your business's growth trajectory. By clearly defining your needs, asking insightful questions, and recognizing red flags, you can forge a partnership that drives tangible results.</p>
-    `
-  }
-,
   {
     id: 22,
     slug: "how-to-optimize-google-business-profile",
@@ -2736,9 +2686,11 @@ const archivePosts: BlogPost[] = [
 ];
 
 /** Every post, including unlisted ones that are still reachable by URL. */
-export const blogPostsData: BlogPost[] = [...paidAdsPosts, ...archivePosts].map(
-  curate
-);
+export const blogPostsData: BlogPost[] = [
+  ...paidAdsPosts,
+  ...(SHOW_FREELANCE_OFFER ? offerPosts : []),
+  ...archivePosts,
+].map(curate);
 
 /** Posts shown on the blog page, in related posts and in the sitemap. */
 export const listedPosts: BlogPost[] = blogPostsData.filter(isListed);

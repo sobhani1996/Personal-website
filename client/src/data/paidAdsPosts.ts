@@ -4,54 +4,6 @@ import type { BlogPost } from "./blogPosts";
 // imported archive in blogPosts.ts so they are easy to find and update.
 export const paidAdsPosts: BlogPost[] = [
   {
-    id: 81,
-    slug: "why-i-work-on-commission-not-fixed-fees",
-    title: "Why I Work on Commission, Not Fixed Fees",
-    excerpt:
-      "Why I run Google Ads and Meta Ads for Shopify and e-commerce brands on 3–7% commission, not a retainer: free setup, and I only earn when ads sell.",
-    category: "Paid Advertising",
-    date: "Nov 24, 2026",
-    readTime: "3 min read",
-    author: "Mori Sobhani",
-    image: "",
-    content: `
-<p>People often ask why I don't charge a monthly retainer like most agencies. The short answer: I only want to be paid when your ads make you money.</p>
-<p>I set up Google Ads and Meta Ads campaigns for free, then earn <a href="/pricing/">3–7% of the sales they bring in</a>. If the ads don't sell, I don't earn. There are three reasons I chose this model, and each comes from what I've seen over five years of working with e-commerce businesses.</p>
-
-<h2>Reason 1: Too many businesses have paid for nothing</h2>
-<p>Over the last five years, I've heard the same story from client after client. They hired an agency, paid a fixed monthly fee, and received reports full of clicks, impressions and reach. What they didn't receive was profit.</p>
-<p>Some paid large sums over many months before realising their sales hadn't moved. The agency was paid every month either way, whether the ads worked or not.</p>
-<p>The money hurt, but the bigger loss was trust. By the time they spoke to me, many believed paid advertising simply didn't work for businesses like theirs.</p>
-<p>Commission fixes this at the root. If your ads don't bring in sales, I don't get paid. My income depends on your results, so we want exactly the same thing. It's a win-win deal by design, not by promise.</p>
-
-<h2>Reason 2: Good products shouldn't wait for a big budget</h2>
-<p>I've also met many small e-commerce brands with genuinely interesting products and real potential, but no money to pay an expert.</p>
-<p>They're usually just starting out: a founder doing everything, and every pound already spoken for. Paying a monthly retainer before seeing a single result isn't realistic for them.</p>
-<p>Yet with a few well-built campaigns, brands like these can grow quickly. The product was never the problem. They just needed the right setup.</p>
-<p>Commission removes that barrier. Setup is free, there's no monthly fee, and you pay only from the sales the ads create. The growth pays for itself.</p>
-
-<h2>Reason 3: It means something to me</h2>
-<p>The last reason is personal. Helping a small business grow its sales is the most meaningful part of my work.</p>
-<p>Behind every small online shop is someone who has taken a risk, often with their own savings. When a campaign starts working and orders pick up, it changes their month, and sometimes their year. Being part of that matters to me more than managing another large budget.</p>
-<p>Working on commission keeps me close to that. I share the risk with you, and I share the result.</p>
-
-<h2>How it works in practice</h2>
-<p>The model is simple:</p>
-<ul>
-<li><strong>Free setup:</strong> tracking, research, ad copy and campaign build</li>
-<li><strong>No retainer:</strong> no fixed monthly fee for ads management</li>
-<li><strong>Commission:</strong> 3–7% of the sales your ads generate, set by your current monthly online revenue: 7% under £10,000, 5% from £10,000 to £30,000, and 3% above £30,000</li>
-<li>Your ad budget is paid directly to Google or Meta, never to me</li>
-<li><strong>Your accounts stay yours:</strong> you keep full ownership of your ad accounts</li>
-</ul>
-<p>Commission only works when both sides are committed. I ask for a realistic ad budget, so the campaigns have enough data to learn, and access to the numbers I need to measure results honestly. In return, you work with someone who earns nothing unless you do.</p>
-
-<h2>Let's see if we're a good fit</h2>
-<p>If you've been let down by an agency before, or you have a great product but no budget for an expert, I'd like to hear from you.</p>
-<p><a href="/contact/">Book a free 30-minute strategy call</a>, and I'll tell you honestly whether Google Ads or Meta Ads can be profitable for your business.</p>
-    `,
-  },
-  {
     id: 79,
     slug: "google-ads-for-shopify-stores-guide",
     title: "Google Ads for Shopify Stores: A Practical Guide for 2026",
@@ -105,7 +57,6 @@ export const paidAdsPosts: BlogPost[] = [
 <h2>Step 5: Work out your break-even ROAS</h2>
 <p>Return on ad spend (ROAS) is the sales value your ads bring in divided by what they cost. A ROAS of 4 means £4 of sales for every £1 spent. Whether that is good depends entirely on your margins.</p>
 <p>Your <strong>break-even ROAS</strong> is 1 divided by your margin. If you keep 40% of each sale after product, shipping and payment costs, your break-even ROAS is 1 ÷ 0.40 = 2.5. Below that, every sale from the ads loses money; above it, the ads make a profit. Knowing this number tells you what target to set and when to scale.</p>
-<p>To include my commission and see your profit at different budgets, try the free <a href="/roas-calculator/">e-commerce ads profit calculator</a>.</p>
 
 <h2>Step 6: Set bidding and budget sensibly</h2>
 <p>Once purchases are tracked with values, start with <strong>Maximise conversion value</strong>. When a campaign has a steady flow of sales, add a <strong>target ROAS</strong> comfortably above your break-even figure.</p>
@@ -125,9 +76,6 @@ export const paidAdsPosts: BlogPost[] = [
 
 <h2>How to judge whether it's working</h2>
 <p>Compare what Google Ads reports with the orders in Shopify. The numbers won't match exactly, because each platform counts sales in its own way, but the trend should agree. Look at return on ad spend against your break-even figure, and at how many orders come from new customers. If the ads bring in more profit than they cost, scale them carefully. If they don't, the answer is usually in the tracking, the feed or the product pages rather than the budget.</p>
-
-<h2>Want someone to run it for you?</h2>
-<p>I manage <a href="/google-ads-management/">Google Ads for Shopify stores</a> on a simple model: I set everything above up for free, and after launch my fee is 3–7% of the conversion value the campaigns bring in. The <a href="/pricing/">pricing page</a> explains exactly how that works.</p>
     `,
   },
   {
@@ -184,7 +132,7 @@ export const paidAdsPosts: BlogPost[] = [
 <p>Meta counts purchases using its own attribution rules, by default within 7 days of a click or 1 day of viewing an ad. Shopify will show different numbers, because each platform counts in its own way. Rather than chasing an exact match:</p>
 <ul>
 <li>check that Meta's purchase trend broadly agrees with Shopify;</li>
-<li>track <strong>return on ad spend</strong> against your break-even figure (1 divided by your margin, or use the <a href="/roas-calculator/">profit calculator</a>);</li>
+<li>track <strong>return on ad spend</strong> against your break-even figure (1 divided by your margin);</li>
 <li>watch your overall <strong>marketing efficiency</strong>: total store revenue divided by total ad spend across all channels.</li>
 </ul>
 
@@ -196,9 +144,6 @@ export const paidAdsPosts: BlogPost[] = [
 <li>Splitting a small budget across too many campaigns and ad sets.</li>
 <li>Judging results after two or three days, before campaigns have had time to learn.</li>
 </ul>
-
-<h2>Want help with Meta Ads?</h2>
-<p>I manage <a href="/meta-ads-management/">Meta Ads for Shopify stores</a>. I set up the tracking, catalogue and campaigns for free, and after launch my fee is 3–7% of the conversion value the ads bring in. See the <a href="/pricing/">pricing page</a> for how it works, or <a href="/contact/">book a free strategy call</a>.</p>
     `,
   },
   {
@@ -286,7 +231,7 @@ export const paidAdsPosts: BlogPost[] = [
 <p>Clicks and impressions are not the goal. The numbers that matter are <strong>cost per conversion</strong>, <strong>conversion value</strong> and <strong>return on ad spend</strong>, checked against what actually happened in your business: sales in your till, bookings in your diary, jobs won from enquiries. If the ads bring in more profit than they cost, scale them carefully. If they don't, the answer is usually in tracking, keywords or the landing page rather than the budget.</p>
 
 <h2>Running a Shopify store?</h2>
-<p>I now work only with Shopify stores. My <a href="/blog/google-ads-for-shopify-stores-guide/">guide to Google Ads for Shopify stores</a> covers product feeds, Shopping and Performance Max in detail, and I manage <a href="/google-ads-management/">Google Ads for Shopify stores</a> with free setup and pay-on-results pricing.</p>
+<p>My <a href="/blog/google-ads-for-shopify-stores-guide/">guide to Google Ads for Shopify stores</a> covers product feeds, Shopping and Performance Max in detail.</p>
     `,
   },
   {
@@ -372,78 +317,7 @@ export const paidAdsPosts: BlogPost[] = [
 </ul>
 
 <h2>Running a Shopify store?</h2>
-<p>I now work only with Shopify stores. My <a href="/blog/meta-ads-for-shopify-stores-guide/">guide to Meta Ads for Shopify stores</a> covers catalogue ads, Advantage+ campaigns and tracking through Shopify, and I manage <a href="/meta-ads-management/">Meta Ads for Shopify stores</a> with free setup and pay-on-results pricing.</p>
-    `,
-  },
-  {
-    id: 78,
-    slug: "pay-on-results-google-meta-ads-management",
-    title: "Pay-on-Results Ads Management: How Performance-Based Pricing Works",
-    excerpt:
-      "Why monthly retainers and percentage-of-ad-spend fees reward the wrong things, and how a free-setup, pay-on-results model for Google Ads and Meta Ads works for Shopify stores.",
-    category: "Paid Advertising",
-    date: "Oct 4, 2026",
-    readTime: "6 min read",
-    author: "Mori Sobhani",
-    image:
-      "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=2000",
-    content: `
-<p>Most Shopify store owners who have tried paid advertising have had the same experience: a monthly invoice from an agency or freelancer, a report full of impressions and clicks, and no clear idea whether the ads actually made money. The problem is often not the people running the ads but the way they are paid.</p>
-
-<h2>The problem with traditional pricing</h2>
-<p>There are two common ways to pay someone to manage Google Ads or Meta Ads:</p>
-<ul>
-<li><strong>A fixed monthly retainer.</strong> You pay the same amount whether the ads bring in ten sales or none. Results matter for keeping the client, but they don't change this month's invoice.</li>
-<li><strong>A percentage of ad spend.</strong> The manager earns more when you spend more. That rewards bigger budgets, not better results.</li>
-</ul>
-<p>Neither model is dishonest, and plenty of good agencies use them. But in both cases the manager's income is not directly linked to the thing you care about: profitable sales.</p>
-
-<h2>What pay-on-results means</h2>
-<p>With performance-based pricing, the fee is tied to the results the ads generate. My version is simple:</p>
-<ul>
-<li><strong>Setup is free.</strong> I set up purchase tracking on your Shopify store, connect your product feed and catalogue, write the ads and build the campaigns at no cost.</li>
-<li><strong>No monthly retainer.</strong> There is no fixed management fee.</li>
-<li><strong>My fee is 3–7% of the conversion value</strong> the campaigns generate, at a rate agreed before launch.</li>
-</ul>
-<p>Your advertising budget is separate and is paid by you directly to Google or Meta. If the campaigns bring in nothing, my fee is nothing.</p>
-
-<h2>What counts as conversion value?</h2>
-<p>A conversion is a purchase on your Shopify store that comes from the ads. Shopify's official Google &amp; YouTube and Facebook &amp; Instagram apps send each order, with its value, to Google Ads and Meta Ads Manager. The conversion value is simply the order value of those sales.</p>
-<p>Because both of us see the same numbers in Google Ads or Meta Ads Manager, the fee is transparent and easy to check.</p>
-
-<h2>Two worked examples</h2>
-<p>These are illustrations only, to show how the maths works.</p>
-<p><strong>A growing homeware store.</strong> It currently sells £8,000 a month online, so its rate is 7%. If the ads bring in £3,000 of tracked sales in a month, the fee is £210.</p>
-<p><strong>An established fashion brand.</strong> It currently sells £40,000 a month online, so its rate is 3%. If the ads bring in £20,000 of tracked sales in a month, the fee is £600.</p>
-
-<h2>Check the numbers work for your margins</h2>
-<p>Before launch, it's worth knowing the return on ad spend (ROAS) you need to break even. Suppose you keep 40% of each sale after product, shipping and payment costs, and the agreed fee is 5%. That leaves 35% of each sale to cover the ad spend, so your break-even ROAS is 1 ÷ 0.35, or about 2.9: £2.90 of sales for every £1 spent on ads. Anything above that is profit, and it's the number we plan the campaigns around.</p>
-<p>You can try this with your own figures in the <a href="/roas-calculator/">e-commerce ads profit calculator</a>.</p>
-
-<h2>How the percentage is set</h2>
-<p>The rate depends on your store's current monthly online revenue, averaged over the three months before we start:</p>
-<ul>
-<li><strong>Under £10,000 a month:</strong> 7%</li>
-<li><strong>£10,000 to £30,000 a month:</strong> 5%</li>
-<li><strong>Over £30,000 a month:</strong> 3%</li>
-</ul>
-<p>Smaller stores pay a higher percentage because the commission has to cover the same management work on a lower revenue. The rate is confirmed in writing before launch.</p>
-
-<h2>Who this model suits</h2>
-<p>Pay-on-results works best for Shopify stores that sell physical products, can track purchases and want advertising to pay for itself. It is less suitable if the main goal is brand awareness rather than direct sales. In that case a different arrangement makes more sense, and it's better to say so up front.</p>
-
-<h2>Questions to ask any ads manager</h2>
-<p>Whoever you work with, these questions help you understand what you're paying for:</p>
-<ol>
-<li>How will conversions be tracked, and can I see the same data you see?</li>
-<li>How are you paid, and what does that reward?</li>
-<li>Whose name are the ad accounts in?</li>
-<li>What will you report each month, and how does it connect to my sales?</li>
-<li>What happens if the campaigns don't perform?</li>
-</ol>
-
-<h2>See if it fits your business</h2>
-<p>If you'd like to know what pay-on-results could look like for you, the <a href="/pricing/">pricing page</a> has the details, or you can <a href="/contact/">book a free 30-minute strategy call</a>. I'll tell you honestly whether <a href="/google-ads-management/">Google Ads</a>, <a href="/meta-ads-management/">Meta Ads</a> or both make sense for your store.</p>
+<p>My <a href="/blog/meta-ads-for-shopify-stores-guide/">guide to Meta Ads for Shopify stores</a> covers catalogue ads, Advantage+ campaigns and tracking through Shopify.</p>
     `,
   },
 ];

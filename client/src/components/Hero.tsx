@@ -1,20 +1,93 @@
 import Highlight, { gridTexture } from "@/components/Highlight";
 import { Button } from "@/components/ui/button";
 import { COMMISSION_RANGE } from "@/content/offer";
+import { CURRENT_ROLE, SHOW_FREELANCE_OFFER } from "@/content/visibility";
 import {
   ArrowRight,
   CalendarCheck,
   Check,
+  FileText,
   LayoutGrid,
   ShoppingBag,
 } from "lucide-react";
+import type { ReactNode } from "react";
 import { Link } from "wouter";
 
-const trustPoints = [
-  "Free campaign setup",
-  "No monthly retainer",
-  "MSc Digital Marketing",
-];
+type HeroCopy = {
+  pill: string;
+  title: ReactNode;
+  intro: ReactNode;
+  primary: { label: string; href: string; icon: typeof ArrowRight };
+  secondary: { label: string; href: string; icon: typeof ArrowRight };
+  trust: string[];
+  badge: [string, string];
+};
+
+const copy: HeroCopy = SHOW_FREELANCE_OFFER
+  ? {
+      pill: "E-commerce paid media · Portsmouth, UK",
+      title: (
+        <>
+          E-commerce Google Ads & Meta Ads specialist for{" "}
+          <Highlight>Shopify stores</Highlight>
+        </>
+      ),
+      intro: (
+        <>
+          Hi, I'm Mori Sobhani. I set up Google Ads or Meta Ads for your Shopify
+          store <strong className="text-secondary">for free</strong>, then earn{" "}
+          <strong className="text-secondary">
+            {COMMISSION_RANGE} of the conversion value
+          </strong>{" "}
+          they bring you. No setup fee, no retainer: I only get paid when your
+          ads pay.
+        </>
+      ),
+      primary: {
+        label: "Book a free strategy call",
+        href: "/contact/",
+        icon: CalendarCheck,
+      },
+      secondary: {
+        label: "How pricing works",
+        href: "/pricing/",
+        icon: ArrowRight,
+      },
+      trust: [
+        "Free campaign setup",
+        "No monthly retainer",
+        "MSc Digital Marketing",
+      ],
+      badge: ["Free setup", "Paid only on results"],
+    }
+  : {
+      pill: `${CURRENT_ROLE.title} · Portsmouth, UK`,
+      title: (
+        <>
+          Growing <Highlight>e-commerce</Highlight> sales with Google Ads & Meta
+          Ads
+        </>
+      ),
+      intro: (
+        <>
+          Hi, I'm Mori Sobhani,{" "}
+          <strong className="text-secondary">
+            {CURRENT_ROLE.title} at {CURRENT_ROLE.company}
+          </strong>
+          , a UK online shop, where sales from paid channels have doubled. I
+          plan and run Google Ads, Meta Ads and Microsoft Ads campaigns, backed
+          by an MSc in Digital Marketing.
+        </>
+      ),
+      primary: { label: "See my work", href: "/portfolio/", icon: ArrowRight },
+      secondary: { label: "View my CV", href: "/cv/", icon: FileText },
+      trust: [
+        "MSc Digital Marketing",
+        "DMI certified",
+        "Google, Meta & Microsoft Ads",
+      ],
+      badge: ["Currently", CURRENT_ROLE.title],
+    };
 
 export default function Hero() {
   return (
@@ -37,23 +110,15 @@ export default function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60 motion-reduce:animate-none" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
             </span>
-            E-commerce paid media · Portsmouth, UK
+            {copy.pill}
           </div>
 
           <h1 className="text-[2.3rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-secondary sm:text-6xl lg:text-[4.1rem]">
-            E-commerce Google Ads & Meta Ads specialist for{" "}
-            <Highlight>Shopify stores</Highlight>
+            {copy.title}
           </h1>
 
           <p className="mx-auto max-w-2xl text-xl leading-relaxed text-muted-foreground lg:mx-0">
-            Hi, I'm Mori Sobhani. I set up Google Ads or Meta Ads for your
-            Shopify store <strong className="text-secondary">for free</strong>,
-            then earn{" "}
-            <strong className="text-secondary">
-              {COMMISSION_RANGE} of the conversion value
-            </strong>{" "}
-            they bring you. No setup fee, no retainer: I only get paid when your
-            ads pay.
+            {copy.intro}
           </p>
 
           <div className="flex flex-col justify-center gap-4 pt-2 sm:flex-row lg:justify-start">
@@ -62,9 +127,12 @@ export default function Hero() {
               size="lg"
               className="h-14 w-full rounded-full bg-primary px-8 text-lg font-bold text-primary-foreground shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/40 sm:w-auto"
             >
-              <Link href="/contact/">
-                Book a free strategy call{" "}
-                <CalendarCheck className="ml-2 h-5 w-5" aria-hidden="true" />
+              <Link href={copy.primary.href}>
+                {copy.primary.label}{" "}
+                <copy.primary.icon
+                  className="ml-2 h-5 w-5"
+                  aria-hidden="true"
+                />
               </Link>
             </Button>
             <Button
@@ -73,9 +141,9 @@ export default function Hero() {
               size="lg"
               className="group h-14 w-full rounded-full border-secondary/15 bg-white/70 px-8 text-lg text-secondary backdrop-blur-sm hover:bg-white sm:w-auto"
             >
-              <Link href="/pricing/">
-                How pricing works{" "}
-                <ArrowRight
+              <Link href={copy.secondary.href}>
+                {copy.secondary.label}{" "}
+                <copy.secondary.icon
                   className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1"
                   aria-hidden="true"
                 />
@@ -84,7 +152,7 @@ export default function Hero() {
           </div>
 
           <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 pt-2 text-sm font-semibold text-secondary lg:justify-start">
-            {trustPoints.map(point => (
+            {copy.trust.map(point => (
               <li key={point} className="flex items-center gap-2">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-green-100">
                   <Check
@@ -165,9 +233,9 @@ export default function Hero() {
           {/* Offer badge */}
           <div className="absolute -bottom-6 right-6 rounded-2xl bg-secondary px-5 py-3 text-white shadow-xl">
             <p className="text-xs font-bold uppercase tracking-wider text-primary">
-              Free setup
+              {copy.badge[0]}
             </p>
-            <p className="text-sm font-extrabold">Paid only on results</p>
+            <p className="text-sm font-extrabold">{copy.badge[1]}</p>
           </div>
         </div>
       </div>

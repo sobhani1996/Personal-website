@@ -13,7 +13,9 @@ import {
 import { useEffect } from "react";
 import { Link, useRoute } from "wouter";
 import { blogPostsData } from "@/data/blogPosts";
+import ConnectBanner from "@/components/ConnectBanner";
 import { CALCULATOR_HREF, COMMISSION_RANGE } from "@/content/offer";
+import { CURRENT_ROLE, SHOW_FREELANCE_OFFER } from "@/content/visibility";
 import { blogPostSeo, cleanPostHtml, relatedPosts } from "@/seo/blog";
 import { applyHead } from "@/seo/head";
 import { headForPage, NOT_FOUND_SEO } from "@/seo/pages";
@@ -131,16 +133,29 @@ export default function BlogPost() {
                       {post.author}
                     </p>
                     <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-                      Google Ads and Meta Ads specialist for Shopify stores.
-                      Free campaign setup, then paid {COMMISSION_RANGE} of the
-                      conversion value the ads bring in.
+                      {SHOW_FREELANCE_OFFER ? (
+                        <>
+                          Google Ads and Meta Ads specialist for Shopify stores.
+                          Free campaign setup, then paid {COMMISSION_RANGE} of
+                          the conversion value the ads bring in.
+                        </>
+                      ) : (
+                        <>
+                          {CURRENT_ROLE.title} specialising in e-commerce,
+                          Google Ads and Meta Ads.
+                        </>
+                      )}
                     </p>
                     <Button
                       asChild
                       variant="outline"
                       className="w-full rounded-full border-secondary/20 text-secondary font-bold hover:bg-secondary hover:text-white"
                     >
-                      <Link href="/pricing/">How it works</Link>
+                      {SHOW_FREELANCE_OFFER ? (
+                        <Link href="/pricing/">How it works</Link>
+                      ) : (
+                        <Link href="/about/">About me</Link>
+                      )}
                     </Button>
                   </div>
 
@@ -194,45 +209,55 @@ export default function BlogPost() {
                 </div>
 
                 {/* Call to Action */}
-                <div className="mt-16 p-10 md:p-14 bg-secondary rounded-[2.5rem] text-center relative overflow-hidden">
-                  <div
-                    className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-primary/25 blur-3xl"
-                    aria-hidden="true"
-                  />
-                  <div className="relative z-10">
-                    <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                      Want Google or Meta to grow your Shopify sales?
-                    </h2>
-                    <p className="text-blue-100 mb-10 max-w-2xl mx-auto text-lg leading-relaxed">
-                      I set up Google Ads and Meta Ads for Shopify stores for
-                      free. After launch, my only fee is {COMMISSION_RANGE} of
-                      the conversion value they generate, so I only earn when
-                      your ads pay off.
-                    </p>
-                    <Button
-                      asChild
-                      size="lg"
-                      className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-10 py-7 text-lg font-bold shadow-xl"
-                    >
-                      <Link href="/contact/">
-                        Book a free strategy call{" "}
-                        <CalendarCheck
-                          className="ml-2 h-5 w-5"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    </Button>
-                    <div className="mt-6">
-                      <Link
-                        href={CALCULATOR_HREF}
-                        className="inline-flex items-center gap-2 font-bold text-primary underline-offset-4 hover:underline"
+                {SHOW_FREELANCE_OFFER ? (
+                  <div className="mt-16 p-10 md:p-14 bg-secondary rounded-[2.5rem] text-center relative overflow-hidden">
+                    <div
+                      className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-primary/25 blur-3xl"
+                      aria-hidden="true"
+                    />
+                    <div className="relative z-10">
+                      <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+                        Want Google or Meta to grow your Shopify sales?
+                      </h2>
+                      <p className="text-blue-100 mb-10 max-w-2xl mx-auto text-lg leading-relaxed">
+                        I set up Google Ads and Meta Ads for Shopify stores for
+                        free. After launch, my only fee is {COMMISSION_RANGE} of
+                        the conversion value they generate, so I only earn when
+                        your ads pay off.
+                      </p>
+                      <Button
+                        asChild
+                        size="lg"
+                        className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-10 py-7 text-lg font-bold shadow-xl"
                       >
-                        <Calculator className="h-5 w-5" aria-hidden="true" />
-                        Or work out your numbers in the profit calculator
-                      </Link>
+                        <Link href="/contact/">
+                          Book a free strategy call{" "}
+                          <CalendarCheck
+                            className="ml-2 h-5 w-5"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </Button>
+                      <div className="mt-6">
+                        <Link
+                          href={CALCULATOR_HREF}
+                          className="inline-flex items-center gap-2 font-bold text-primary underline-offset-4 hover:underline"
+                        >
+                          <Calculator className="h-5 w-5" aria-hidden="true" />
+                          Or work out your numbers in the profit calculator
+                        </Link>
+                      </div>
                     </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="mt-16">
+                    <ConnectBanner
+                      bare
+                      title="Enjoyed this article?"
+                      text="I share more on e-commerce marketing, Google Ads and Meta Ads on LinkedIn and in my free weekly newsletter."
+                    />
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -252,7 +277,7 @@ export default function BlogPost() {
                 Keep reading
               </h2>
               <p className="text-muted-foreground text-lg">
-                More practical guides for Shopify store owners.
+                More practical guides on e-commerce marketing.
               </p>
             </div>
 

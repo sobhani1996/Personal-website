@@ -1,4 +1,5 @@
 import { COMMISSION_RANGE, CONTACT, type FaqItem } from "@/content/offer";
+import { CURRENT_ROLE, SHOW_FREELANCE_OFFER } from "@/content/visibility";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "./site";
 
 export const PERSON_ID = `${SITE_URL}/#person`;
@@ -27,8 +28,9 @@ const person = {
   "@type": "Person",
   "@id": PERSON_ID,
   name: "Mori Sobhani",
-  jobTitle:
-    "E-commerce Paid Media Specialist (Google Ads & Meta Ads for Shopify)",
+  jobTitle: SHOW_FREELANCE_OFFER
+    ? "E-commerce Paid Media Specialist (Google Ads & Meta Ads for Shopify)"
+    : CURRENT_ROLE.title,
   url: `${SITE_URL}/about/`,
   image: `${SITE_URL}/images/hero-portrait.jpg`,
   email: `mailto:${CONTACT.email}`,
@@ -38,7 +40,13 @@ const person = {
     "@type": "CollegeOrUniversity",
     name: "University of Northampton",
   },
-  worksFor: { "@id": BUSINESS_ID },
+  worksFor: SHOW_FREELANCE_OFFER
+    ? { "@id": BUSINESS_ID }
+    : {
+        "@type": "Organization",
+        name: CURRENT_ROLE.company,
+        url: CURRENT_ROLE.companyUrl,
+      },
   address: {
     "@type": "PostalAddress",
     addressLocality: CONTACT.locality,
@@ -96,8 +104,9 @@ const website = {
   "@id": WEBSITE_ID,
   url: `${SITE_URL}/`,
   name: "Mori Sobhani",
-  description:
-    "E-commerce Google Ads and Meta Ads specialist for Shopify stores",
+  description: SHOW_FREELANCE_OFFER
+    ? "E-commerce Google Ads and Meta Ads specialist for Shopify stores"
+    : "Mori Sobhani, e-commerce Digital Marketing Manager: Google Ads, Meta Ads and paid media",
   publisher: { "@id": PERSON_ID },
   inLanguage: "en-GB",
 };
@@ -116,7 +125,7 @@ export function webPage(
     name,
     description,
     isPartOf: { "@id": WEBSITE_ID },
-    about: { "@id": BUSINESS_ID },
+    about: { "@id": SHOW_FREELANCE_OFFER ? BUSINESS_ID : PERSON_ID },
     inLanguage: "en-GB",
     ...extra,
   };
@@ -169,10 +178,15 @@ export function service(
   };
 }
 
-/** Wraps page-specific nodes with the site-wide Person, business and website nodes. */
+/**
+ * Wraps page-specific nodes with the site-wide Person and website nodes, plus
+ * the business node while the freelance offer is switched on.
+ */
 export function graph(...nodes: Record<string, unknown>[]) {
   return {
     "@context": "https://schema.org",
-    "@graph": [website, person, business, ...nodes],
+    "@graph": SHOW_FREELANCE_OFFER
+      ? [website, person, business, ...nodes]
+      : [website, person, ...nodes],
   };
 }

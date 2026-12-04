@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { CURRENT_ROLE, SHOW_FREELANCE_OFFER } from '@/content/visibility';
 
 const slides = [
   {
@@ -82,14 +83,23 @@ const slides = [
     image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=2000",
     buttonText: "See Results"
   },
-  {
-    id: "11",
-    year: "2026",
-    title: "Paid Media for Shopify Stores",
-    description: "Today I'm a Google Ads and Meta Ads specialist for Shopify stores. I set up campaigns for free and earn 3–7% of the conversion value they bring in, so I only win when my clients do.",
-    image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=2000",
-    buttonText: "How It Works"
-  }
+  SHOW_FREELANCE_OFFER
+    ? {
+        id: "11",
+        year: "2026",
+        title: "Paid Media for Shopify Stores",
+        description: "Today I'm a Google Ads and Meta Ads specialist for Shopify stores. I set up campaigns for free and earn 3–7% of the conversion value they bring in, so I only win when my clients do.",
+        image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=2000",
+        buttonText: "How It Works"
+      }
+    : {
+        id: "11",
+        year: "2026",
+        title: CURRENT_ROLE.title,
+        description: `Today I'm ${CURRENT_ROLE.title} at ${CURRENT_ROLE.company}, a UK online shop, where sales from paid channels have doubled across Google Ads, Meta Ads and Microsoft Ads.`,
+        image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=2000",
+        buttonText: "Current Role"
+      }
 ];
 
 export default function Storytelling() {

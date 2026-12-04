@@ -1,3 +1,4 @@
+import ConnectBanner from "@/components/ConnectBanner";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import MobileCtaBar from "@/components/MobileCtaBar";
@@ -12,6 +13,7 @@ import ProofStrip from "@/components/offer/ProofStrip";
 import ServicesOverview from "@/components/offer/ServicesOverview";
 import WhoItsFor from "@/components/offer/WhoItsFor";
 import { GENERAL_FAQ } from "@/content/offer";
+import { SHOW_FREELANCE_OFFER } from "@/content/visibility";
 
 export default function Home() {
   return (
@@ -25,28 +27,34 @@ export default function Home() {
         <Reveal>
           <ServicesOverview />
         </Reveal>
-        <Reveal>
-          <PricingModel />
-        </Reveal>
-        <Reveal>
-          <HowItWorks variant="timeline" />
-        </Reveal>
-        <WhoItsFor tone="dark" />
+        {SHOW_FREELANCE_OFFER && (
+          <>
+            <Reveal>
+              <PricingModel />
+            </Reveal>
+            <Reveal>
+              <HowItWorks variant="timeline" />
+            </Reveal>
+            <WhoItsFor tone="dark" />
+          </>
+        )}
         <Reveal>
           <Testimonials />
         </Reveal>
+        {SHOW_FREELANCE_OFFER && (
+          <Reveal>
+            <Faq
+              items={GENERAL_FAQ}
+              intro="Straight answers about the free setup and the pay-on-results model."
+            />
+          </Reveal>
+        )}
         <Reveal>
-          <Faq
-            items={GENERAL_FAQ}
-            intro="Straight answers about the free setup and the pay-on-results model."
-          />
-        </Reveal>
-        <Reveal>
-          <CtaBanner />
+          {SHOW_FREELANCE_OFFER ? <CtaBanner /> : <ConnectBanner />}
         </Reveal>
       </main>
       <Footer />
-      <MobileCtaBar heroId="home-hero" />
+      {SHOW_FREELANCE_OFFER && <MobileCtaBar heroId="home-hero" />}
     </div>
   );
 }

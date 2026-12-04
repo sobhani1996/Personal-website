@@ -229,7 +229,7 @@ code{font:8.5pt ui-monospace,Menlo,Consolas,monospace;background:${C.bg};padding
 <section class="box map"><h2>Which update touches which channel</h2><table><thead><tr><th></th>${areas.map(a => `<th>${esc(a.t)}</th>`).join("")}</tr></thead><tbody>${mapRows}</tbody></table><p class="key">Large dot: directly useful. Small dot: helpful. Dashed line: not relevant to marketing for now.</p></section>
 ${sections}
 ${quiz}
-<section class="about"><h2>About this newsletter</h2><p>Claude This Week is a free weekly roundup of new Claude features and what they mean for Google Ads, Meta Ads, SEO, GA4, content and social media. It's put together by Mori Sobhani, an e-commerce Google Ads and Meta Ads specialist for Shopify stores in the UK, with research and drafting help from Claude.</p><p>Every issue: <a href="${SITE}/newsletter/">mrsobhani.uk/newsletter</a>. Follow on LinkedIn: <a href="${LINKEDIN}">linkedin.com/in/mori-sobhani</a></p></section>
+<section class="about"><h2>About this newsletter</h2><p>Claude This Week is a free weekly roundup of new Claude features and what they mean for Google Ads, Meta Ads, SEO, GA4, content and social media. It's put together by Mori Sobhani, a Digital Marketing Manager in the UK specialising in e-commerce, Google Ads and Meta Ads, with research and drafting help from Claude.</p><p>Every issue: <a href="${SITE}/newsletter/">mrsobhani.uk/newsletter</a>. Follow on LinkedIn: <a href="${LINKEDIN}">linkedin.com/in/mori-sobhani</a></p></section>
 </body></html>`;
 }
 

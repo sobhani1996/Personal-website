@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { CalendarCheck, ChevronDown, Menu, X } from "lucide-react";
+import { CURRENT_ROLE, SHOW_FREELANCE_OFFER } from "@/content/visibility";
+import { CalendarCheck, ChevronDown, Mail, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 
@@ -9,7 +10,7 @@ type NavItem = {
   children?: { name: string; href: string }[];
 };
 
-const navItems: NavItem[] = [
+const offerItems: NavItem[] = [
   {
     name: "Services",
     href: "/services/",
@@ -31,18 +32,41 @@ const navItems: NavItem[] = [
       { name: "Profit calculator", href: "/roas-calculator/" },
     ],
   },
-  { name: "Portfolio", href: "/portfolio/" },
-  { name: "Blog", href: "/blog/" },
-  {
-    name: "About",
-    href: "/about/",
-    children: [
-      { name: "About me", href: "/about/" },
-      { name: "Curriculum vitae", href: "/cv/" },
-    ],
-  },
-  { name: "Contact", href: "/contact/" },
 ];
+
+const about: NavItem = {
+  name: "About",
+  href: "/about/",
+  children: [
+    { name: "About me", href: "/about/" },
+    { name: "Curriculum vitae", href: "/cv/" },
+  ],
+};
+
+// While the freelance offer is off there are no Services or Pricing menus, and
+// the call-to-action is a plain "Get in touch" instead of a strategy call.
+const navItems: NavItem[] = SHOW_FREELANCE_OFFER
+  ? [
+      ...offerItems,
+      { name: "Portfolio", href: "/portfolio/" },
+      { name: "Blog", href: "/blog/" },
+      about,
+      { name: "Contact", href: "/contact/" },
+    ]
+  : [
+      { name: "Portfolio", href: "/portfolio/" },
+      { name: "Blog", href: "/blog/" },
+      { name: "Newsletter", href: "/newsletter/" },
+      about,
+    ];
+
+const cta = SHOW_FREELANCE_OFFER
+  ? {
+      short: "Free strategy call",
+      long: "Book a free strategy call",
+      icon: CalendarCheck,
+    }
+  : { short: "Get in touch", long: "Get in touch", icon: Mail };
 
 const linkClass =
   "text-sm font-semibold text-muted-foreground hover:text-secondary transition-colors relative group/link flex items-center gap-1";
@@ -84,7 +108,9 @@ export default function Navbar() {
           <span className="flex flex-col leading-none">
             Mori Sobhani
             <span className="mt-1 text-[10px] min-[360px]:text-[11px] font-bold uppercase tracking-wide min-[360px]:tracking-wider text-muted-foreground">
-              Google & Meta Ads for Shopify
+              {SHOW_FREELANCE_OFFER
+                ? "Google & Meta Ads for Shopify"
+                : CURRENT_ROLE.title}
             </span>
           </span>
         </Link>
@@ -127,8 +153,8 @@ export default function Navbar() {
             className="rounded-full bg-primary px-5 font-bold text-primary-foreground hover:bg-primary/90"
           >
             <Link href="/contact/">
-              Free strategy call{" "}
-              <CalendarCheck className="ml-2 h-4 w-4" aria-hidden="true" />
+              {cta.short}{" "}
+              <cta.icon className="ml-2 h-4 w-4" aria-hidden="true" />
             </Link>
           </Button>
         </nav>
@@ -192,7 +218,7 @@ export default function Navbar() {
               className="mt-4 w-full h-12 rounded-full bg-primary font-bold text-primary-foreground"
             >
               <Link href="/contact/" onClick={closeMenu}>
-                Book a free strategy call
+                {cta.long}
               </Link>
             </Button>
           </nav>

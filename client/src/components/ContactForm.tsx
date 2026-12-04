@@ -3,6 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { CONTACT } from "@/content/offer";
+import { SHOW_FREELANCE_OFFER } from "@/content/visibility";
 import { sendForm } from "@/lib/web3forms";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -30,6 +31,28 @@ const selectClass =
 
 type Status = "idle" | "sending" | "sent" | "error";
 
+// Chosen once, at module level, so the build drops the unused version.
+const subjectPrefix = SHOW_FREELANCE_OFFER ? "New enquiry" : "New message";
+const emailFields: (d: Record<string, string>) => Record<string, string> =
+  SHOW_FREELANCE_OFFER
+    ? d => ({
+        Name: d.name,
+        Email: d.email,
+        Phone: d.phone,
+        Store: d.business,
+        "Store website": d.website,
+        "On Shopify": d.shopify,
+        "Interested in": d.service,
+        "Monthly ad budget": d.budget,
+        Message: d.message,
+      })
+    : d => ({
+        Name: d.name,
+        Email: d.email,
+        Phone: d.phone,
+        Message: d.message,
+      });
+
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -47,18 +70,8 @@ export default function ContactForm() {
     setError("");
     try {
       await sendForm(
-        `New enquiry from ${data.name} (mrsobhani.uk)`,
-        {
-          Name: data.name,
-          Email: data.email,
-          Phone: data.phone,
-          Store: data.business,
-          "Store website": data.website,
-          "On Shopify": data.shopify,
-          "Interested in": data.service,
-          "Monthly ad budget": data.budget,
-          Message: data.message,
-        },
+        `${subjectPrefix} from ${data.name} (mrsobhani.uk)`,
+        emailFields(data),
         data.email
       );
       form.reset();
@@ -112,7 +125,9 @@ export default function ContactForm() {
           Send me a message
         </h2>
         <p className="mt-1 text-muted-foreground">
-          Tell me a little about your Shopify store and I'll get back to you.
+          {SHOW_FREELANCE_OFFER
+            ? "Tell me a little about your Shopify store and I'll get back to you."
+            : "I'll get back to you as soon as I can."}
         </p>
       </div>
 
@@ -138,7 +153,9 @@ export default function ContactForm() {
             className="h-11"
           />
         </div>
-        <div className="space-y-2">
+        <div
+          className={`space-y-2 ${SHOW_FREELANCE_OFFER ? "" : "sm:col-span-2"}`}
+        >
           <Label htmlFor="cf-phone">Phone</Label>
           <Input
             id="cf-phone"
@@ -148,69 +165,73 @@ export default function ContactForm() {
             className="h-11"
           />
         </div>
-        <div className="space-y-2">
-          <Label htmlFor="cf-business">Store name</Label>
-          <Input
-            id="cf-business"
-            name="business"
-            autoComplete="organization"
-            className="h-11"
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="cf-website">Store website</Label>
-          <Input
-            id="cf-website"
-            name="website"
-            type="text"
-            inputMode="url"
-            placeholder="yourstore.co.uk"
-            className="h-11"
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="cf-shopify">Is your store on Shopify? *</Label>
-          <select
-            id="cf-shopify"
-            name="shopify"
-            required
-            className={selectClass}
-            defaultValue=""
-          >
-            <option value="" disabled>
-              Choose one
-            </option>
-            {shopifyOptions.map(o => (
-              <option key={o}>{o}</option>
-            ))}
-          </select>
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="cf-service">I'm interested in</Label>
-          <select
-            id="cf-service"
-            name="service"
-            className={selectClass}
-            defaultValue={services[0]}
-          >
-            {services.map(s => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="cf-budget">Monthly ad budget</Label>
-          <select
-            id="cf-budget"
-            name="budget"
-            className={selectClass}
-            defaultValue={budgets[0]}
-          >
-            {budgets.map(b => (
-              <option key={b}>{b}</option>
-            ))}
-          </select>
-        </div>
+        {SHOW_FREELANCE_OFFER && (
+          <>
+            <div className="space-y-2">
+              <Label htmlFor="cf-business">Store name</Label>
+              <Input
+                id="cf-business"
+                name="business"
+                autoComplete="organization"
+                className="h-11"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="cf-website">Store website</Label>
+              <Input
+                id="cf-website"
+                name="website"
+                type="text"
+                inputMode="url"
+                placeholder="yourstore.co.uk"
+                className="h-11"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="cf-shopify">Is your store on Shopify? *</Label>
+              <select
+                id="cf-shopify"
+                name="shopify"
+                required
+                className={selectClass}
+                defaultValue=""
+              >
+                <option value="" disabled>
+                  Choose one
+                </option>
+                {shopifyOptions.map(o => (
+                  <option key={o}>{o}</option>
+                ))}
+              </select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="cf-service">I'm interested in</Label>
+              <select
+                id="cf-service"
+                name="service"
+                className={selectClass}
+                defaultValue={services[0]}
+              >
+                {services.map(s => (
+                  <option key={s}>{s}</option>
+                ))}
+              </select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="cf-budget">Monthly ad budget</Label>
+              <select
+                id="cf-budget"
+                name="budget"
+                className={selectClass}
+                defaultValue={budgets[0]}
+              >
+                {budgets.map(b => (
+                  <option key={b}>{b}</option>
+                ))}
+              </select>
+            </div>
+          </>
+        )}
         <div className="space-y-2 sm:col-span-2">
           <Label htmlFor="cf-message">Message *</Label>
           <Textarea
@@ -218,7 +239,11 @@ export default function ContactForm() {
             name="message"
             required
             rows={5}
-            placeholder="What do you sell, who buys from you, and what would you like the ads to achieve?"
+            placeholder={
+              SHOW_FREELANCE_OFFER
+                ? "What do you sell, who buys from you, and what would you like the ads to achieve?"
+                : undefined
+            }
           />
         </div>
       </div>
@@ -242,7 +267,7 @@ export default function ContactForm() {
           className="mt-1 h-4 w-4 accent-[#1e3a8a]"
         />
         <span>
-          I agree that my details are used to reply to my enquiry, as described
+          I agree that my details are used to reply to my message, as described
           in the{" "}
           <a
             href="/privacy-policy/"

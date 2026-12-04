@@ -5,7 +5,9 @@ import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle } from 
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { ArrowRight, Play, Award, CheckCircle2, Clock, BarChart3, Search, Briefcase, PenTool, Video, Bot, LineChart, FileText, Mail, Image as ImageIcon, PieChart } from "lucide-react";
 import { Link } from "wouter";
+import ConnectBanner from "@/components/ConnectBanner";
 import CtaBanner from "@/components/offer/CtaBanner";
+import { CURRENT_ROLE, SHOW_FREELANCE_OFFER } from "@/content/visibility";
 import { useState } from "react";
 
 export default function Portfolio() {
@@ -116,7 +118,7 @@ export default function Portfolio() {
             Cases That <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-yellow-500">Moved the Needle</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200">
-            Real campaigns, real numbers. The online store results behind my work with Shopify stores, plus the LinkedIn Ads, tracking and SEO work that came before.
+            Real campaigns, real numbers: the online shop results from my paid media work, plus the LinkedIn Ads, tracking and SEO work that came before.
           </p>
         </section>
 
@@ -154,7 +156,7 @@ export default function Portfolio() {
                   Google Ads · Meta Ads · Microsoft Ads (Bing)
                 </div>
                 <h3 className="text-3xl font-extrabold text-secondary mb-2">Mud Pies</h3>
-                <p className="text-muted-foreground">Paid Media Specialist · UK online shop</p>
+                <p className="text-muted-foreground">{CURRENT_ROLE.title} · UK online shop</p>
               </div>
               <div className="px-4 py-2 rounded-full border border-gray-200 text-sm font-medium text-muted-foreground whitespace-nowrap">
                 Feb 2026 – Present
@@ -180,7 +182,7 @@ export default function Portfolio() {
               <div>
                 <h4 className="text-sm font-bold text-primary uppercase tracking-wider mb-4 pb-2 border-b border-gray-100">The Role</h4>
                 <p className="text-muted-foreground leading-relaxed">
-                  Mud Pies is a UK online shop. Since February 2026 I've been their Paid Media Specialist, responsible for the paid channels that drive online sales.
+                  Mud Pies is a UK online shop. Since February 2026 I've been their {CURRENT_ROLE.title}, responsible for the paid channels that drive online sales.
                 </p>
               </div>
               <div>
@@ -532,7 +534,11 @@ export default function Portfolio() {
           </div>
         </section>
 
-        <CtaBanner title="Want results like these from your ad budget?" />
+        {SHOW_FREELANCE_OFFER ? (
+          <CtaBanner title="Want results like these from your ad budget?" />
+        ) : (
+          <ConnectBanner />
+        )}
 
       </main>
       <Footer />

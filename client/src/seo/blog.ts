@@ -1,4 +1,5 @@
-import { listedPosts, type BlogPost } from "@/data/blogPosts";
+import { SHOW_FREELANCE_OFFER } from "@/content/visibility";
+import { blogPostsData, listedPosts, type BlogPost } from "@/data/blogPosts";
 import { isListed } from "@/data/blogCuration";
 import type { HeadData } from "./head";
 import { breadcrumbs, graph, PERSON_ID, webPage } from "./schema";
@@ -17,11 +18,34 @@ function truncate(text: string, max: number) {
   return `${cut.slice(0, cut.lastIndexOf(" "))}…`;
 }
 
-const absolute = (src: string) => (src.startsWith("/") ? `${SITE_URL}${src}` : src);
+const absolute = (src: string) =>
+  src.startsWith("/") ? `${SITE_URL}${src}` : src;
 
-/** Some imported posts were saved with a full <html><body> wrapper. */
+// Pages that only exist while the freelance offer is switched on.
+const OFFER_PATHS =
+  /^\/(services|google-ads-management|meta-ads-management|digital-marketing-consultancy|pricing|roas-calculator|brief)(\/|$)/;
+const publishedSlugs = new Set(blogPostsData.map(p => p.slug));
+
+/** True when an internal link points at a page that isn't published. */
+function isHiddenLink(href: string) {
+  if (SHOW_FREELANCE_OFFER) return false;
+  if (OFFER_PATHS.test(href)) return true;
+  const post = href.match(/^\/blog\/([^/?#]+)/);
+  return post ? !publishedSlugs.has(post[1]) : false;
+}
+
+/**
+ * Some imported posts were saved with a full <html><body> wrapper. Links to
+ * pages that are switched off are turned into plain text, so no post points
+ * at a 404.
+ */
 export function cleanPostHtml(html: string) {
-  return html.replace(/<\/?(html|body)>/gi, "");
+  return html
+    .replace(/<\/?(html|body)>/gi, "")
+    .replace(
+      /<a\s[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi,
+      (link, href: string, text: string) => (isHiddenLink(href) ? text : link)
+    );
 }
 
 // Shorter <title> tags for posts whose headline is too long for search results.
@@ -40,12 +64,16 @@ const SEO_TITLES: Record<string, string> = {
     "How to Optimise Your Google Business Profile",
   "local-keyword-research-finding-what-customers-search-for":
     "Local Keyword Research: Find What Customers Search For",
-  "roi-hiring-freelance-digital-marketer":
-    "The ROI of Hiring a Freelance Digital Marketer",
   "meta-ads-for-small-businesses-guide":
     "Meta Ads for Small Businesses: Get Customers, Not Likes",
-  "pay-on-results-google-meta-ads-management":
-    "Pay-on-Results Google & Meta Ads Management Explained",
+  ...(SHOW_FREELANCE_OFFER
+    ? {
+        "roi-hiring-freelance-digital-marketer":
+          "The ROI of Hiring a Freelance Digital Marketer",
+        "pay-on-results-google-meta-ads-management":
+          "Pay-on-Results Google & Meta Ads Management Explained",
+      }
+    : {}),
 };
 
 export function blogPostSeo(post: BlogPost): HeadData {

@@ -4,11 +4,34 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, Briefcase, Calendar } from "lucide-react";
 import { Link } from "wouter";
+import ConnectBanner from "@/components/ConnectBanner";
+import { CURRENT_ROLE, SHOW_FREELANCE_OFFER } from "@/content/visibility";
+
+// Freelance work, listed only while the freelance offer is switched on.
+const freelance = SHOW_FREELANCE_OFFER
+  ? [
+      {
+        role: "Paid Media Specialist, Google Ads & Meta Ads (Self-Employed)",
+        company: "Freelance",
+        location: "Portsmouth & Remote",
+        period: "Mar 2025 - Present",
+        description: "Helping Shopify stores grow sales with Google Ads and Meta Ads, on a free-setup, pay-on-results model.",
+        achievements: [
+          "Running targeted paid advertising campaigns on social media platforms to drive conversions.",
+          "Developing and executing digital marketing strategies for small to medium-sized businesses.",
+          "Conducting SEO audits and implementing optimisations to improve organic search rankings.",
+          "Managing social media accounts, creating engaging content, and fostering community growth.",
+          "Consulting on content strategy and brand positioning to enhance market presence."
+        ],
+        tags: ["Paid Social", "Google Ads", "Meta Ads", "Digital Strategy"]
+      },
+    ]
+  : [];
 
 export default function CV() {
   const experiences = [
     {
-      role: "Paid Media Specialist",
+      role: CURRENT_ROLE.title,
       company: "Mud Pies (mudpies.co.uk)",
       location: "UK",
       period: "Feb 2026 - Present",
@@ -21,21 +44,7 @@ export default function CV() {
       ],
       tags: ["Google Ads", "Meta Ads", "Microsoft Ads", "E-commerce"]
     },
-    {
-      role: "Paid Media Specialist, Google Ads & Meta Ads (Self-Employed)",
-      company: "Freelance",
-      location: "Portsmouth & Remote",
-      period: "Mar 2025 - Present",
-      description: "Helping Shopify stores grow sales with Google Ads and Meta Ads, on a free-setup, pay-on-results model.",
-      achievements: [
-        "Running targeted paid advertising campaigns on social media platforms to drive conversions.",
-        "Developing and executing digital marketing strategies for small to medium-sized businesses.",
-        "Conducting SEO audits and implementing optimisations to improve organic search rankings.",
-        "Managing social media accounts, creating engaging content, and fostering community growth.",
-        "Consulting on content strategy and brand positioning to enhance market presence."
-      ],
-      tags: ["Paid Social", "Google Ads", "Meta Ads", "Digital Strategy"]
-    },
+    ...freelance,
     {
       role: "Digital Marketing Assistant",
       company: "TallTree Technologies",
@@ -92,7 +101,7 @@ export default function CV() {
               Curriculum <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-yellow-500">Vitae</span>
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl leading-relaxed">
-              My experience in paid media and digital marketing, now focused on Google Ads and Meta Ads for Shopify stores, from e-commerce campaigns to B2B LinkedIn advertising.
+              My experience in paid media and digital marketing, from e-commerce campaigns on Google Ads, Meta Ads and Microsoft Ads to B2B LinkedIn advertising.
             </p>
           </div>
 
@@ -145,6 +154,7 @@ export default function CV() {
           </div>
 
           {/* CTA Section */}
+          {SHOW_FREELANCE_OFFER ? (
           <div className="mt-24 mb-12 text-center">
             <div className="bg-secondary rounded-[2.5rem] p-12 relative overflow-hidden text-white">
               <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary/20 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3" />
@@ -160,6 +170,11 @@ export default function CV() {
               </div>
             </div>
           </div>
+          ) : (
+            <div className="mt-24 mb-12">
+              <ConnectBanner bare />
+            </div>
+          )}
         </div>
       </main>
       <Footer />

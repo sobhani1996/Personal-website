@@ -3,10 +3,12 @@ import Navbar from "@/components/Navbar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { CalendarCheck, FileText } from "lucide-react";
+import { ArrowRight, CalendarCheck, FileText } from "lucide-react";
 import { Link } from "wouter";
+import ConnectBanner from "@/components/ConnectBanner";
 import CtaBanner from "@/components/offer/CtaBanner";
 import { COMMISSION_RANGE } from "@/content/offer";
+import { CURRENT_ROLE, SHOW_FREELANCE_OFFER } from "@/content/visibility";
 
 export default function About() {
   const skills = [
@@ -36,11 +38,17 @@ export default function About() {
               About Mori Sobhani
             </h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              E-commerce paid media specialist helping Shopify stores grow sales with Google Ads and Meta Ads, with free setup and pay-on-results pricing.
+              {SHOW_FREELANCE_OFFER
+                ? "E-commerce paid media specialist helping Shopify stores grow sales with Google Ads and Meta Ads, with free setup and pay-on-results pricing."
+                : `${CURRENT_ROLE.title} specialising in e-commerce, Google Ads and Meta Ads, based in Portsmouth, UK.`}
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4">
               <Button asChild className="rounded-full px-8 h-12 bg-primary text-primary-foreground font-bold hover:bg-primary/90 shadow-lg shadow-primary/20">
-                <Link href="/contact/"><CalendarCheck className="mr-2 w-4 h-4" aria-hidden="true" /> Book a free strategy call</Link>
+                {SHOW_FREELANCE_OFFER ? (
+                  <Link href="/contact/"><CalendarCheck className="mr-2 w-4 h-4" aria-hidden="true" /> Book a free strategy call</Link>
+                ) : (
+                  <Link href="/portfolio/">See my work <ArrowRight className="ml-2 w-4 h-4" aria-hidden="true" /></Link>
+                )}
               </Button>
               <Button asChild variant="outline" className="rounded-full px-8 h-12 border-secondary/20 hover:bg-secondary/5">
                 <Link href="/cv/"><FileText className="mr-2 w-4 h-4" aria-hidden="true" /> View my CV</Link>
@@ -55,15 +63,23 @@ export default function About() {
               
               <h2 className="text-2xl font-bold text-secondary mb-6 relative z-10">What I do</h2>
               <div className="space-y-4 text-lg text-muted-foreground relative z-10 leading-relaxed">
+                {SHOW_FREELANCE_OFFER ? (
+                  <p>
+                    I'm a <strong>paid media specialist</strong> based in Portsmouth. I plan, build and manage <strong>Google Ads</strong> and <strong>Meta Ads</strong> (Facebook and Instagram) campaigns for <strong>Shopify stores</strong>, with one goal: turning ad budget into profitable sales.
+                  </p>
+                ) : (
+                  <p>
+                    I'm a <strong>digital marketer</strong> based in Portsmouth, specialising in <strong>e-commerce</strong>. I plan, build and manage <strong>Google Ads</strong> and <strong>Meta Ads</strong> (Facebook and Instagram) campaigns with one goal: turning ad budget into profitable online sales.
+                  </p>
+                )}
                 <p>
-                  I'm a <strong>paid media specialist</strong> based in Portsmouth. I plan, build and manage <strong>Google Ads</strong> and <strong>Meta Ads</strong> (Facebook and Instagram) campaigns for <strong>Shopify stores</strong>, with one goal: turning ad budget into profitable sales.
+                  Since February 2026 I've been <strong>{CURRENT_ROLE.title}</strong> at <strong>{CURRENT_ROLE.company}</strong>, a UK online shop, where I've doubled sales from paid channels across Google Ads, Meta Ads and Microsoft Ads (Bing). Before that I ran Google Ads, Meta Ads and LinkedIn Ads campaigns for an online fashion shop and a B2B tech start-up, and I hold an MSc in Digital Marketing. My background in SEO, analytics and content means I also look at the things around the ads, like product pages and tracking, that decide whether a click becomes a sale.
                 </p>
-                <p>
-                  Since February 2026 I've been Paid Media Specialist at <strong>Mud Pies</strong>, a UK online shop, where I've doubled sales from paid channels across Google Ads, Meta Ads and Microsoft Ads (Bing). Before that I ran Google Ads, Meta Ads and LinkedIn Ads campaigns for an online fashion shop and a B2B tech start-up, and I hold an MSc in Digital Marketing. My background in SEO, analytics and content means I also look at the things around your ads, like product pages and tracking, that decide whether a click becomes a sale.
-                </p>
-                <p>
-                  I work differently from most agencies: <strong>I set up your campaigns for free</strong>, and after launch my only fee is <strong>{COMMISSION_RANGE} of the conversion value</strong> the ads bring you. If your ads don't convert, I don't earn, so we always want the same thing.
-                </p>
+                {SHOW_FREELANCE_OFFER && (
+                  <p>
+                    I work differently from most agencies: <strong>I set up your campaigns for free</strong>, and after launch my only fee is <strong>{COMMISSION_RANGE} of the conversion value</strong> the ads bring you. If your ads don't convert, I don't earn, so we always want the same thing.
+                  </p>
+                )}
               </div>
             </div>
           </section>
@@ -76,7 +92,7 @@ export default function About() {
                 <Badge 
                   key={index} 
                   variant="secondary" 
-                  className="px-4 py-2 text-sm font-medium bg-white text-secondary border border-gray-200 hover:bg-primary hover:text-primary-foreground transition-colors shadow-sm cursor-default" style={{display: 'block'}}
+                  className="px-4 py-2 text-sm font-medium whitespace-normal text-center bg-white text-secondary border border-gray-200 hover:bg-primary hover:text-primary-foreground transition-colors shadow-sm cursor-default" style={{display: 'block'}}
                 >
                   {skill}
                 </Badge>
@@ -154,7 +170,11 @@ export default function About() {
             </div>
           </section>
         </div>
-        <CtaBanner title="Let's see if your Shopify store is a good fit" />
+        {SHOW_FREELANCE_OFFER ? (
+          <CtaBanner title="Let's see if your Shopify store is a good fit" />
+        ) : (
+          <ConnectBanner />
+        )}
       </main>
       <Footer />
     </div>

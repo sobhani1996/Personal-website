@@ -1,5 +1,6 @@
 import { COMMISSION_RANGE, CONTACT, type FaqItem } from "@/content/offer";
-import { CURRENT_ROLE, SHOW_FREELANCE_OFFER } from "@/content/visibility";
+import { CURRENT_ROLE } from "@/content/career";
+import { SHOW_FREELANCE_OFFER } from "@/content/visibility";
 import { DEFAULT_OG_IMAGE, SITE_URL } from "./site";
 
 export const PERSON_ID = `${SITE_URL}/#person`;

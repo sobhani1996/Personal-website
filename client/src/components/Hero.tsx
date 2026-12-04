@@ -1,7 +1,8 @@
 import Highlight, { gridTexture } from "@/components/Highlight";
 import { Button } from "@/components/ui/button";
 import { COMMISSION_RANGE } from "@/content/offer";
-import { CURRENT_ROLE, SHOW_FREELANCE_OFFER } from "@/content/visibility";
+import { CURRENT_ROLE } from "@/content/career";
+import { SHOW_FREELANCE_OFFER } from "@/content/visibility";
 import {
   ArrowRight,
   CalendarCheck,

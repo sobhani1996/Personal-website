@@ -1,5 +1,6 @@
 import { CONTACT, COMMISSION_RANGE } from "@/content/offer";
-import { CURRENT_ROLE, SHOW_FREELANCE_OFFER } from "@/content/visibility";
+import { CURRENT_ROLE } from "@/content/career";
+import { SHOW_FREELANCE_OFFER } from "@/content/visibility";
 import { Instagram, Linkedin } from "lucide-react";
 import { Link } from "wouter";
 

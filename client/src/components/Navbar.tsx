@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { CURRENT_ROLE, SHOW_FREELANCE_OFFER } from "@/content/visibility";
+import { CURRENT_ROLE } from "@/content/career";
+import { SHOW_FREELANCE_OFFER } from "@/content/visibility";
 import { CalendarCheck, ChevronDown, Mail, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";

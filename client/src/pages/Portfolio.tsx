@@ -7,7 +7,8 @@ import { ArrowRight, Play, Award, CheckCircle2, Clock, BarChart3, Search, Briefc
 import { Link } from "wouter";
 import ConnectBanner from "@/components/ConnectBanner";
 import CtaBanner from "@/components/offer/CtaBanner";
-import { CURRENT_ROLE, SHOW_FREELANCE_OFFER } from "@/content/visibility";
+import { CURRENT_ROLE, MUD_PIES_STEPS } from "@/content/career";
+import { SHOW_FREELANCE_OFFER } from "@/content/visibility";
 import { useState } from "react";
 
 export default function Portfolio() {
@@ -178,11 +179,49 @@ export default function Portfolio() {
               </div>
             </div>
 
+            {/* Career path at Mud Pies: executive, then promoted to manager */}
+            <div className="px-8 pt-8 md:px-12 md:pt-12">
+              <h4 className="text-sm font-bold text-primary uppercase tracking-wider mb-6 pb-2 border-b border-gray-100">Career path at Mud Pies</h4>
+              <ol className="grid items-stretch gap-3 md:grid-cols-[1fr_auto_1fr] md:gap-4">
+                {MUD_PIES_STEPS.map((step, i) => {
+                  const current = i === MUD_PIES_STEPS.length - 1;
+                  return [
+                    i > 0 && (
+                      <li key={`arrow-${step.title}`} className="flex items-center justify-center" aria-hidden="true">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-secondary shadow-sm">
+                          <ArrowRight className="h-5 w-5 rotate-90 md:rotate-0" />
+                        </span>
+                      </li>
+                    ),
+                    <li
+                      key={step.title}
+                      className={`relative rounded-2xl p-6 ${current ? "bg-secondary text-white shadow-lg shadow-secondary/20" : "border border-gray-100 bg-background/60"}`}
+                    >
+                      {current && (
+                        <span className="absolute right-4 top-4 rounded-full bg-primary px-3 py-1 text-xs font-bold text-secondary">
+                          Current
+                        </span>
+                      )}
+                      <p className={`pr-16 text-xs font-bold uppercase tracking-wider ${current ? "text-primary" : "text-muted-foreground"}`}>
+                        {step.start} – {step.end}
+                      </p>
+                      <p className={`mt-2 pr-16 text-xl font-extrabold leading-snug ${current ? "text-white" : "text-secondary"}`}>
+                        {step.title}
+                      </p>
+                      <p className={`mt-1 text-sm leading-relaxed ${current ? "text-blue-100" : "text-muted-foreground"}`}>
+                        {step.note}
+                      </p>
+                    </li>,
+                  ];
+                })}
+              </ol>
+            </div>
+
             <div className="p-8 md:p-12 grid md:grid-cols-2 gap-12">
               <div>
                 <h4 className="text-sm font-bold text-primary uppercase tracking-wider mb-4 pb-2 border-b border-gray-100">The Role</h4>
                 <p className="text-muted-foreground leading-relaxed">
-                  Mud Pies is a UK online shop. Since February 2026 I've been their {CURRENT_ROLE.title}, responsible for the paid channels that drive online sales.
+                  Mud Pies is a UK online shop. I joined in February 2026 as {MUD_PIES_STEPS[0].title} and was promoted to {CURRENT_ROLE.title} in November 2026. I'm responsible for the paid channels that drive online sales.
                 </p>
               </div>
               <div>

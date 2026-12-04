@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { CURRENT_ROLE, SHOW_FREELANCE_OFFER } from '@/content/visibility';
+import { CURRENT_ROLE, MUD_PIES_STEPS } from '@/content/career';
+import { SHOW_FREELANCE_OFFER } from '@/content/visibility';
 
 const slides = [
   {
@@ -95,8 +96,8 @@ const slides = [
     : {
         id: "11",
         year: "2026",
-        title: CURRENT_ROLE.title,
-        description: `Today I'm ${CURRENT_ROLE.title} at ${CURRENT_ROLE.company}, a UK online shop, where sales from paid channels have doubled across Google Ads, Meta Ads and Microsoft Ads.`,
+        title: "From Executive to Manager",
+        description: `I joined ${CURRENT_ROLE.company}, a UK online shop, as ${MUD_PIES_STEPS[0].title} and in November was promoted to ${CURRENT_ROLE.title}. Sales from paid channels have doubled across Google Ads, Meta Ads and Microsoft Ads.`,
         image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&q=80&w=2000",
         buttonText: "Current Role"
       }

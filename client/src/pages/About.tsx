@@ -8,7 +8,8 @@ import { Link } from "wouter";
 import ConnectBanner from "@/components/ConnectBanner";
 import CtaBanner from "@/components/offer/CtaBanner";
 import { COMMISSION_RANGE } from "@/content/offer";
-import { CURRENT_ROLE, SHOW_FREELANCE_OFFER } from "@/content/visibility";
+import { CURRENT_ROLE, MUD_PIES_STEPS } from "@/content/career";
+import { SHOW_FREELANCE_OFFER } from "@/content/visibility";
 
 export default function About() {
   const skills = [
@@ -73,7 +74,7 @@ export default function About() {
                   </p>
                 )}
                 <p>
-                  Since February 2026 I've been <strong>{CURRENT_ROLE.title}</strong> at <strong>{CURRENT_ROLE.company}</strong>, a UK online shop, where I've doubled sales from paid channels across Google Ads, Meta Ads and Microsoft Ads (Bing). Before that I ran Google Ads, Meta Ads and LinkedIn Ads campaigns for an online fashion shop and a B2B tech start-up, and I hold an MSc in Digital Marketing. My background in SEO, analytics and content means I also look at the things around the ads, like product pages and tracking, that decide whether a click becomes a sale.
+                  I joined <strong>{CURRENT_ROLE.company}</strong>, a UK online shop, in February 2026 as {MUD_PIES_STEPS[0].title}, and in November 2026 I was promoted to <strong>{CURRENT_ROLE.title}</strong>. There I've doubled sales from paid channels across Google Ads, Meta Ads and Microsoft Ads (Bing). Before that I ran Google Ads, Meta Ads and LinkedIn Ads campaigns for an online fashion shop and a B2B tech start-up, and I hold an MSc in Digital Marketing. My background in SEO, analytics and content means I also look at the things around the ads, like product pages and tracking, that decide whether a click becomes a sale.
                 </p>
                 {SHOW_FREELANCE_OFFER && (
                   <p>

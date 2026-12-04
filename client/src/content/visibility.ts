@@ -15,10 +15,3 @@
  * be regenerated).
  */
 export const SHOW_FREELANCE_OFFER = false;
-
-/** Shown wherever the site describes my current job. */
-export const CURRENT_ROLE = {
-  title: "Digital Marketing Manager",
-  company: "Mud Pies",
-  companyUrl: "https://mudpies.co.uk/",
-};

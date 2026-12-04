@@ -5,7 +5,20 @@ import { Button } from "@/components/ui/button";
 import { ArrowUpRight, Briefcase, Calendar } from "lucide-react";
 import { Link } from "wouter";
 import ConnectBanner from "@/components/ConnectBanner";
-import { CURRENT_ROLE, SHOW_FREELANCE_OFFER } from "@/content/visibility";
+import { CURRENT_ROLE, MUD_PIES_STEPS } from "@/content/career";
+import { SHOW_FREELANCE_OFFER } from "@/content/visibility";
+
+type Experience = {
+  role: string;
+  company: string;
+  location: string;
+  period: string;
+  /** Promotion path within the company, newest first. */
+  steps?: { title: string; start: string; end: string }[];
+  description: string;
+  achievements: string[];
+  tags: string[];
+};
 
 // Freelance work, listed only while the freelance offer is switched on.
 const freelance = SHOW_FREELANCE_OFFER
@@ -29,12 +42,14 @@ const freelance = SHOW_FREELANCE_OFFER
   : [];
 
 export default function CV() {
-  const experiences = [
+  const experiences: Experience[] = [
     {
       role: CURRENT_ROLE.title,
       company: "Mud Pies (mudpies.co.uk)",
       location: "UK",
       period: "Feb 2026 - Present",
+      // Promotion path, shown newest first under the company name.
+      steps: [...MUD_PIES_STEPS].reverse(),
       description: "Running the paid channels for a UK online shop across Google Ads, Meta Ads and Microsoft Ads (Bing).",
       achievements: [
         "Doubled sales from paid channels.",
@@ -128,6 +143,26 @@ export default function CV() {
                     </div>
                   </div>
                   
+                  {exp.steps && (
+                    <ol className="mb-5 space-y-3 rounded-2xl bg-background/60 p-4" aria-label="Roles at this company">
+                      {exp.steps.map((step, i) => (
+                        <li key={step.title} className="relative flex gap-3">
+                          <span className="flex flex-col items-center" aria-hidden="true">
+                            <span className={`mt-1 h-3 w-3 rounded-full ${i === 0 ? "bg-primary ring-4 ring-primary/25" : "bg-secondary/30"}`} />
+                            {i < (exp.steps?.length ?? 0) - 1 && <span className="mt-1 w-0.5 flex-1 bg-secondary/15" />}
+                          </span>
+                          <span className="pb-1">
+                            <span className="block font-bold text-secondary">{step.title}</span>
+                            <span className="block text-xs text-muted-foreground">
+                              {step.start} – {step.end}
+                              {i === 0 && " · Promoted"}
+                            </span>
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+
                   <p className="text-muted-foreground mb-4 italic">
                     {exp.description}
                   </p>

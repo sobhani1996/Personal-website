@@ -1,7 +1,7 @@
 import { CONTACT, COMMISSION_RANGE } from "@/content/offer";
 import { CURRENT_ROLE } from "@/content/career";
 import { SHOW_FREELANCE_OFFER } from "@/content/visibility";
-import { Instagram, Linkedin } from "lucide-react";
+import { Linkedin } from "lucide-react";
 import { Link } from "wouter";
 
 const services = [
@@ -125,15 +125,6 @@ export default function Footer() {
                 className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-secondary transition-all"
               >
                 <Linkedin className="w-5 h-5" aria-hidden="true" />
-              </a>
-              <a
-                href={CONTACT.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Mori Sobhani on Instagram"
-                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary hover:text-secondary transition-all"
-              >
-                <Instagram className="w-5 h-5" aria-hidden="true" />
               </a>
             </div>
           </div>

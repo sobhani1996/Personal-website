@@ -45,7 +45,6 @@ export const CONTACT = {
   phoneE164: "+447343047833",
   whatsapp: "https://wa.me/447343047833",
   linkedin: "https://www.linkedin.com/in/mori-sobhani/",
-  instagram: "https://www.instagram.com/mori.sobhani/",
   locality: "Portsmouth",
   region: "Hampshire",
   postalCode: "PO1 4LB",

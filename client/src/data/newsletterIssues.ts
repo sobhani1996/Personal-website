@@ -16,6 +16,25 @@ export type NewsletterIssue = {
 
 export const newsletterIssues: NewsletterIssue[] = [
   {
+    "id": "2026-w49",
+    "no": 2,
+    "from": "2026-11-30",
+    "to": "2026-12-06",
+    "dates": "30 November – 6 December 2026",
+    "title": "Claude Design now lives inside Claude: move your work before 14 December",
+    "summary": "Claude also arrived on Apple Watch this week, and marketers got two new tools: a Meta Ads connector and a free SEO skill built on Search Console data.",
+    "highlights": [
+      "Claude Design (from 1 December): design is now an artifact type inside Claude, on every plan. The standalone claude.ai/design site closes on 14 December.",
+      "Apple Watch: the official Claude app for Apple Watch opens straight into voice mode and is available on all plans, including Free.",
+      "Meta Ads: Magister Marketing's new connector lets you build Facebook and Instagram campaigns and pull reports from inside Claude. Anything that spends money needs your approval.",
+      "SEO: the free seo-loop skill uses Search Console data to suggest your next page and checks the impact of each change 28 days later.",
+      "Rumour: testers say new builds of “Opus Next” and “Sonnet Next” are in testing, but Anthropic hasn't confirmed anything."
+    ],
+    "pdf": "/newsletter/claude-this-week-2026-w49.pdf",
+    "pages": 5,
+    "sizeKb": 125
+  },
+  {
     "id": "2026-w48",
     "no": 1,
     "from": "2026-11-23",

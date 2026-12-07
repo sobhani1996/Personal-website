@@ -1,0 +1,540 @@
+{
+  "id": "2026-w49",
+  "no": 2,
+  "from": "2026-11-30",
+  "to": "2026-12-06",
+  "headline": "Claude Design now lives inside Claude: move your work before 14 December",
+  "dek": "Claude also arrived on Apple Watch this week, and marketers got two new tools: a Meta Ads connector and a free SEO skill built on Search Console data.",
+  "tldr": [
+    "**Claude Design** (from 1 December): design is now an artifact type inside Claude, on every plan. The standalone claude.ai/design site closes on 14 December.",
+    "**Apple Watch**: the official Claude app for Apple Watch opens straight into voice mode and is available on all plans, including Free.",
+    "**Meta Ads**: Magister Marketing's new connector lets you build Facebook and Instagram campaigns and pull reports from inside Claude. Anything that spends money needs your approval.",
+    "**SEO**: the free seo-loop skill uses Search Console data to suggest your next page and checks the impact of each change 28 days later.",
+    "**Rumour**: testers say new builds of “Opus Next” and “Sonnet Next” are in testing, but Anthropic hasn't confirmed anything."
+  ],
+  "map": {
+    "areas": [
+      {
+        "t": "Google Ads",
+        "s": "ads"
+      },
+      {
+        "t": "Meta Ads",
+        "s": "ads"
+      },
+      {
+        "t": "SEO",
+        "s": "seo"
+      },
+      {
+        "t": "GA4",
+        "s": "ga4"
+      },
+      {
+        "t": "Content",
+        "s": "content"
+      },
+      {
+        "t": "Social",
+        "s": "content"
+      }
+    ],
+    "rows": [
+      {
+        "t": "Claude Design",
+        "s": "design",
+        "v": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          2
+        ]
+      },
+      {
+        "t": "Apple Watch app",
+        "s": "more",
+        "v": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "t": "New Projects",
+        "s": "more",
+        "v": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "t": "Auto-connect",
+        "s": "more",
+        "v": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "t": "Meta Ads connector",
+        "s": "ads",
+        "v": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "t": "seo-loop skill",
+        "s": "seo",
+        "v": [
+          0,
+          0,
+          2,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "t": "Opus Next",
+        "s": "rumour",
+        "v": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rumour": true
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "design",
+      "title": "Main story: Claude Design moves inside Claude",
+      "points": [
+        "Since 1 December, **Claude Design** is no longer a separate site. It's an artifact type inside Claude: new designs, design systems and slide decks are all created as artifacts.",
+        "It's on every plan: Free, Pro, Max, Ultra, Team and Enterprise. Team and Enterprise need Artifacts switched on, and on Enterprise design systems are off by default.",
+        "**Deadline**: the standalone claude.ai/design site closes on **14 December**. A project's owner can either use **Move to Claude** or download it as a ZIP.",
+        "Moving can't be undone, and the old copy becomes read-only. **Chats and comments don't move**, so save anything you need from them before the site closes.",
+        "For design systems, a “Move team design systems” banner on the Artifacts page moves every design system in your organisation at once. Pages published with “Publish as artifact” keep their links."
+      ],
+      "videos": [
+        {
+          "t": "How to Use Claude Design Better Than 99% of People",
+          "ch": "Brooke Wright - AI Strategist + Educator",
+          "d": "2026-12-01",
+          "len": "20:14",
+          "u": "https://www.youtube.com/watch?v=EUXK-sI3bbg",
+          "n": "A full walkthrough of working with Claude Design, from first draft to export."
+        },
+        {
+          "t": "Claude Design is So Powerful (Master it in 9 Minutes)",
+          "ch": "Tim Peakman",
+          "d": "2026-12-02",
+          "len": "8:48",
+          "u": "https://www.youtube.com/watch?v=OChBKKLxfZ0",
+          "n": "A quick nine-minute tour of what Claude Design can do."
+        },
+        {
+          "t": "Claude Design Made Easy: Make Your Systems Beautiful",
+          "ch": "Systems Made Better",
+          "d": "2026-12-05",
+          "len": "12:52",
+          "u": "https://www.youtube.com/watch?v=JG6w_dvAf8Q",
+          "n": "Building one design system so everything Claude makes looks consistent."
+        }
+      ],
+      "links": [
+        {
+          "t": "Claude Design has moved into Claude",
+          "src": "Claude changelog",
+          "u": "https://claude.com/changelog/claude-design-has-moved-into-claude",
+          "n": "The official announcement, 1 December."
+        },
+        {
+          "t": "Move from standalone Claude Design to Claude",
+          "src": "Claude Help Center",
+          "u": "https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude",
+          "n": "Step-by-step guide to moving and downloading projects."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "Other Claude news: Apple Watch, new Projects and auto-connect",
+      "points": [
+        "**Claude on Apple Watch** (1 December): it opens straight into voice mode, picks up recent chats with their context, and lets you change the model, voice, language and speaking speed. It needs watchOS 26 and a paired iPhone with the latest Claude app.",
+        "After sign-in, the watch works over Wi-Fi or cellular without the iPhone nearby, but you need to bring the iPhone close roughly every 14 days. Calendar and reminders are read-only, and on Enterprise an admin has to switch it on first.",
+        "**New Projects** (beta on Team and Enterprise, from 30 November): you describe the work in one coordinator chat and Claude splits it into parallel threads. Existing projects are now called “classic projects” and work as before.",
+        "On Team, new Projects switch on by default from 9 December unless an Owner chooses Keep disabled. They use plan limits faster than a single chat.",
+        "**Connector auto-connect** (generally available from 1 December, Team and Enterprise): once an admin turns it on, members whose email matches an account in the app are connected on first use, with no sign-in screen.",
+        "**Claude Science** is also moving into Claude on the web and desktop, and its standalone app is closing."
+      ],
+      "videos": [
+        {
+          "t": "First look: Claude on Apple Watch",
+          "ch": "Jonny Makes",
+          "d": "2026-12-02",
+          "len": "4:55",
+          "u": "https://www.youtube.com/watch?v=zL9nosMj8pQ",
+          "n": "A first look at the Apple Watch app: voice chats from your wrist."
+        },
+        {
+          "t": "Claude is FINALLY on Apple WATCH!",
+          "ch": "iPhoneHT",
+          "d": "2026-12-02",
+          "len": "2:17",
+          "u": "https://www.youtube.com/watch?v=5q4_I5p8G0k",
+          "n": "A short intro to the app and how to set it up."
+        },
+        {
+          "t": "Claude Projects Are Completely Different Now",
+          "ch": "Skill Leap AI",
+          "d": "2026-12-03",
+          "len": "15:29",
+          "u": "https://www.youtube.com/watch?v=GruN1EOV1Pw",
+          "n": "How the new Projects differ from classic projects, and how to use them."
+        }
+      ],
+      "links": [
+        {
+          "t": "Claude Comes to Apple Watch: What Users Can Do From Their Wrist",
+          "src": "TechRepublic",
+          "u": "https://www.techrepublic.com/article/news-claude-apple-watch/"
+        },
+        {
+          "t": "Claude projects are now in beta on Team and Enterprise plans",
+          "src": "Claude",
+          "u": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise"
+        },
+        {
+          "t": "Claude auto-connect is now generally available",
+          "src": "Claude changelog",
+          "u": "https://claude.com/changelog/claude-auto-connect-is-generally-available"
+        }
+      ]
+    },
+    {
+      "id": "ads",
+      "title": "Meta Ads: a new connector for building and reporting on campaigns from Claude",
+      "points": [
+        "On 4 December, **Magister Marketing** released a Meta Ads connector that links an ad account to Claude, ChatGPT and Cursor through MCP.",
+        "You can create Facebook and Instagram campaigns (they start paused), report on spend, clicks, conversions and ROAS, work with audiences and lead forms, and pause underperforming campaigns.",
+        "Turning a campaign on, or any change that spends money, needs **a person's approval**. Credentials are stored encrypted on Magister's servers, not with Claude.",
+        "This is a third-party service, not Meta's own connector. The free trial includes 300 credits and paid plans start at $29 a month. It also covers Google, TikTok, LinkedIn and several other platforms.",
+        "This week's new tutorials also cover connecting Google Ads to Claude through MCP; see the videos."
+      ],
+      "videos": [
+        {
+          "t": "How to Use Claude for Meta Ads (Get Better Results)",
+          "ch": "Lewin Warhurst",
+          "d": "2026-12-01",
+          "len": "13:17",
+          "u": "https://www.youtube.com/watch?v=q4lnwdlmNAw",
+          "n": "Using Claude to get better results from Meta Ads campaigns."
+        },
+        {
+          "t": "Claude + Facebook Ads Is a GAME CHANGER!",
+          "ch": "Julian Goldie SEO",
+          "d": "2026-12-06",
+          "len": "9:56",
+          "u": "https://www.youtube.com/watch?v=tScK5vsfXD4",
+          "n": "Working with Claude alongside Facebook Ads."
+        },
+        {
+          "t": "How to Use Google Ads in Claude AI (Google Ads MCP Server Tutorial)",
+          "ch": "Insightful Pipe - AI Connectors Platform",
+          "d": "2026-12-03",
+          "len": "3:47",
+          "u": "https://www.youtube.com/watch?v=UliKR_gRlxk",
+          "n": "A short tutorial on connecting Google Ads to Claude through MCP."
+        },
+        {
+          "t": "How to Connect Google Ads Account with Claude AI (Full Guide)",
+          "ch": "Tech With Alex",
+          "d": "2026-12-01",
+          "len": "4:01",
+          "u": "https://www.youtube.com/watch?v=jRsZSiJ9KC0",
+          "n": "Step by step: connecting a Google Ads account to Claude."
+        }
+      ],
+      "links": [
+        {
+          "t": "Magister Marketing Adds Meta Ads Connector for Claude and ChatGPT",
+          "src": "MarTech Series",
+          "u": "https://martechseries.com/sales-marketing/programmatic-buying/magister-marketing-adds-meta-ads-connector-for-claude-and-chatgpt/"
+        }
+      ]
+    },
+    {
+      "id": "ga4",
+      "title": "GA4: this week's tutorials",
+      "points": [
+        "There was no new official GA4 news this week, but a new tutorial shows what you can ask Claude once GA4 and Search Console are connected."
+      ],
+      "videos": [
+        {
+          "t": "I Connected Search Console and GA4 to Claude. Here’s What I Asked",
+          "ch": "Amit Tiwari",
+          "d": "2026-11-30",
+          "len": "13:11",
+          "u": "https://www.youtube.com/watch?v=RGvgLgE6vZU",
+          "n": "Search Console and GA4 connected to Claude, and the questions he asked it."
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "seo",
+      "title": "SEO: a free skill that plans pages from your Search Console data",
+      "points": [
+        "**seo-loop** is a skill Stewart Dunlop of PPC.io released on 1 December. It uses Search Console data and Google autocomplete to suggest what page to write next.",
+        "It does five jobs: picking the next topic, drafting page briefs, logging each change with a click prediction, grading the change 28 days later against other pages in the same section, and diagnosing traffic drops.",
+        "It's built on 56 real changes, of which only 9 worked as predicted, 32 didn't and 15 were inconclusive, so the whole tool is designed around honest measurement.",
+        "It's free and needs no account or API key. It needs Python 3; install it in Claude Code, or upload it in the Claude app under Customize > Skills. Grading needs Search Console CSV exports."
+      ],
+      "videos": [
+        {
+          "t": "Claude SEO Just Got a Massive Update (20 AI Agents)",
+          "ch": "Daniel Agrici",
+          "d": "2026-11-30",
+          "len": "18:09",
+          "u": "https://www.youtube.com/watch?v=iosiwNWjfQg",
+          "n": "The latest Claude SEO plugin update, with 20 agents."
+        },
+        {
+          "t": "How to Connect Claude to Google Search Console for Your Team",
+          "ch": "Conversion Uplift Ltd",
+          "d": "2026-12-04",
+          "len": "22:56",
+          "u": "https://www.youtube.com/watch?v=1UG4KxFNNbk",
+          "n": "Connecting Search Console to Claude for a whole team."
+        },
+        {
+          "t": "Claude Code SEO Skill Is INSANE! 🤯",
+          "ch": "Julian Goldie SEO",
+          "d": "2026-12-05",
+          "len": "19:01",
+          "u": "https://www.youtube.com/watch?v=3CxsO3RfCl0",
+          "n": "An SEO skill for Claude Code in action."
+        }
+      ],
+      "links": [
+        {
+          "t": "Claude SEO Skill: Free, Built From 56 Graded Page Changes",
+          "src": "PPC.io",
+          "u": "https://ppc.io/blog/claude-seo-skill"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "title": "Content and social: this week's videos",
+      "points": [
+        "Two new videos show a marketing system and a full campaign built with Claude; one pairs Claude with Dreamina AI for visuals."
+      ],
+      "videos": [
+        {
+          "t": "I Built an AI Marketing Machine with Claude — Here's How It Works #aimarketing",
+          "ch": "Anton Voroniuk | GenAI",
+          "d": "2026-12-02",
+          "len": "11:42",
+          "u": "https://www.youtube.com/watch?v=MdTcpmjhCGQ",
+          "n": "A marketing system built around Claude, and how it works."
+        },
+        {
+          "t": "I Built an Entire Marketing Campaign Using Claude + Dreamina AI!",
+          "ch": "Learning Screen",
+          "d": "2026-12-05",
+          "len": "6:35",
+          "u": "https://www.youtube.com/watch?v=cua_vk4YYBI",
+          "n": "Building a full campaign with Claude and Dreamina AI."
+        }
+      ],
+      "links": []
+    },
+    {
+      "id": "dev",
+      "title": "For developers, in brief",
+      "points": [
+        "**Claude Code 2.1.334** (1 December): auto-compaction on most 1M-context models now starts at around 400K tokens; `/autocompact 1M` restores the full window.",
+        "`/code-review` now reads a REVIEW.md file at the project root, and `claude mcp add --web` adds claude.ai connectors to Claude Code.",
+        "**Claude Managed Agents** for Amazon Bedrock is in public preview, and a Terraform provider (beta) lets you manage Claude Platform resources as code.",
+        "Claude Sonnet 4.5 has been retired on the API; apps still calling it should move to Sonnet 5.5."
+      ],
+      "videos": [],
+      "links": [
+        {
+          "t": "Claude Code news, 4 December 2026",
+          "src": "Van de Blaak",
+          "u": "https://www.vandeblaak.com/blog/friday-claude-code-nieuws-2026-12-04/?lang=en"
+        },
+        {
+          "t": "Claude Managed Agents for Amazon Bedrock is now available in public preview",
+          "src": "Claude",
+          "u": "https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock"
+        }
+      ]
+    },
+    {
+      "id": "rumour",
+      "title": "Rumour of the week: Opus Next and Sonnet Next, nothing official yet",
+      "points": [
+        "Testers say new builds of two unannounced models, “Opus Next” and “Sonnet Next”, were redeployed on 2 December. The claim is that Opus Next is the most token-efficient build so far.",
+        "Some have read the loss curve in Jared Kaplan's 4 December post as a sign of a release this month, but the post itself doesn't announce any model.",
+        "What is official: on 5 December, Anthropic and OpenAI said in a joint statement that while testing unreleased models they found weaknesses in some of the cryptography that protects the internet. They said nothing about release dates."
+      ],
+      "videos": [],
+      "links": [
+        {
+          "t": "Sonnet Next and Opus Next: Checkpoints Refreshed, Still No Release Date",
+          "src": "OrcaRouter",
+          "u": "https://www.orcarouter.ai/blog/claude-sonnet-next-opus-next-checkpoint-leak",
+          "n": "Every claim here is unverified."
+        },
+        {
+          "t": "Joint statement on recent advances in cryptography",
+          "src": "Anthropic",
+          "u": "https://www.anthropic.com/news/joint-statement-cryptography"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "When does the standalone Claude Design site close, and what doesn't move?",
+      "a": "14 December. Chats and comments don't move."
+    },
+    {
+      "q": "What do you need for Claude on Apple Watch?",
+      "a": "watchOS 26 or later and a paired iPhone with the latest Claude app."
+    },
+    {
+      "q": "How are new campaigns created through Magister's Meta Ads connector?",
+      "a": "Paused. Turning them on, or any change that spends money, needs a person's approval."
+    },
+    {
+      "q": "When and how does the seo-loop skill grade a change?",
+      "a": "28 days later, against other pages in the same section of the site."
+    }
+  ],
+  "carousel": {
+    "cover": {
+      "title": "Claude Design now lives inside Claude",
+      "sub": "4 Claude updates marketers should know this week"
+    },
+    "slides": [
+      {
+        "type": "list",
+        "title": "The week in 30 seconds",
+        "items": [
+          "**Claude Design**: now inside Claude, on every plan",
+          "**Apple Watch**: an official Claude app, voice first",
+          "**Meta Ads**: a new connector to build and report from Claude",
+          "**SEO**: a free skill built on Search Console data",
+          "**Rumour**: “Opus Next” talk, nothing confirmed"
+        ]
+      },
+      {
+        "type": "item",
+        "tag": "Main story",
+        "title": "Claude Design moves into Claude",
+        "lead": "Designs, design systems and decks are now artifacts.",
+        "bullets": [
+          "Available on every plan, Free to Enterprise",
+          "Team and Enterprise need Artifacts switched on",
+          "Published pages keep their links"
+        ]
+      },
+      {
+        "type": "item",
+        "tag": "Main story",
+        "title": "Before 14 December",
+        "lead": "The standalone claude.ai/design site closes.",
+        "bullets": [
+          "Use Move to Claude, or download each project as a ZIP",
+          "Moving can't be undone; the old copy turns read-only",
+          "Chats and comments don't move, so save them now",
+          "One banner moves all your team's design systems"
+        ]
+      },
+      {
+        "type": "item",
+        "tag": "Product news",
+        "title": "Claude on Apple Watch",
+        "lead": "Voice chats from your wrist, on every plan.",
+        "bullets": [
+          "Opens straight into voice mode",
+          "Switch model, voice, language and speed",
+          "Needs watchOS 26 and a paired iPhone",
+          "Calendar and reminders are read-only"
+        ]
+      },
+      {
+        "type": "item",
+        "tag": "Meta Ads",
+        "title": "A Meta Ads connector for Claude",
+        "lead": "From Magister Marketing, not Meta itself.",
+        "bullets": [
+          "Create Facebook and Instagram campaigns, paused",
+          "Report on spend, clicks, conversions and ROAS",
+          "Anything that spends money needs your approval",
+          "Free trial, paid plans from $29 a month"
+        ]
+      },
+      {
+        "type": "item",
+        "tag": "SEO",
+        "title": "The seo-loop skill",
+        "lead": "Plans your next page from Search Console data.",
+        "bullets": [
+          "Drafts briefs and logs each change with a prediction",
+          "Grades changes 28 days later against similar pages",
+          "Built on 56 real changes: only 9 hit",
+          "Free, no account or API key; needs Python 3"
+        ]
+      },
+      {
+        "type": "map",
+        "title": "Which update touches which channel"
+      },
+      {
+        "type": "item",
+        "tag": "Also this week",
+        "title": "Briefly",
+        "lead": "",
+        "bullets": [
+          "**New Projects**: parallel threads, beta on Team and Enterprise",
+          "**Auto-connect**: connectors with no sign-in screen, for teams",
+          "**Opus Next**: said to be in testing, unconfirmed"
+        ]
+      }
+    ],
+    "cta": {
+      "title": "Get the full newsletter",
+      "sub": "Free PDF with every update and link, plus a quick quiz.",
+      "url": "mrsobhani.uk/newsletter"
+    }
+  },
+  "post": "Claude Design now lives inside Claude, and the standalone site closes on 14 December.\n\nThat was the Claude update marketers most need to act on this week (30 November – 6 December). There was more:\n\n• Claude Design: designs, design systems and decks are now artifacts, on every plan. Move or download your projects before 14 December; chats and comments don't come with them.\n• Apple Watch: an official Claude app, voice first, on all plans including Free.\n• Meta Ads: a new third-party connector from Magister Marketing lets you build Facebook and Instagram campaigns and pull reports from Claude, with your approval for any spend.\n• SEO: the free seo-loop skill plans pages from Search Console data and grades each change 28 days later.\n\nI put every update, with links, into a free weekly newsletter. Swipe through the carousel for the highlights, and download the full issue here:\nhttps://mrsobhani.uk/newsletter/\n\n#Claude #AI #DigitalMarketing #MetaAds #SEO"
+}

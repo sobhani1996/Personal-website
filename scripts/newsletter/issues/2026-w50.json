@@ -1,0 +1,376 @@
+{
+  "id": "2026-w50",
+  "no": 3,
+  "from": "2026-12-07",
+  "to": "2026-12-13",
+  "headline": "Claude Duet is out of research preview: a proactive agent for paid plans, but not yet in the UK",
+  "dek": "Claude Tag also became generally available in Slack this week, a new Explore page lets you find coworkers' artifacts, and a new plugin lets you schedule social posts from inside Claude.",
+  "tldr": [
+    "**Claude Duet** (10 December): the agent that checks your email and calendar and starts work before you ask is now on Pro, Max, Ultra and Team with no waitlist. It isn't available in the UK, the EEA or Switzerland yet.",
+    "**Claude Tag in Slack** (8 December): out of beta. Tag Claude in a Slack channel and hand it work; there's no per-seat fee, and usage is billed under spend limits.",
+    "**Explore** (beta, 9 December): a page for finding the dashboards and tools your coworkers built with Claude; “Make your own” gives you a private copy.",
+    "**Social**: a new BulkPublish plugin lets you write and schedule posts for 15 social networks from inside Claude, including on its Free plan.",
+    "**Rumour**: testers say new Opus and Sonnet builds are answering under the 5.5 name. Anthropic hasn't confirmed this, and says it has delayed pretraining its next model until January."
+  ],
+  "map": {
+    "areas": [
+      {
+        "t": "Google Ads",
+        "s": "ads"
+      },
+      {
+        "t": "Meta Ads",
+        "s": "ads"
+      },
+      {
+        "t": "SEO",
+        "s": "seo"
+      },
+      {
+        "t": "GA4",
+        "s": "ga4"
+      },
+      {
+        "t": "Content",
+        "s": "content"
+      },
+      {
+        "t": "Social",
+        "s": "content"
+      }
+    ],
+    "rows": [
+      {
+        "t": "Claude Duet",
+        "s": "duet",
+        "v": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "t": "Claude Tag in Slack",
+        "s": "more",
+        "v": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "t": "Explore page",
+        "s": "more",
+        "v": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "t": "BulkPublish plugin",
+        "s": "content",
+        "v": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "t": "QuickBooks plugin",
+        "s": "more",
+        "v": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "t": "Opus/Sonnet 5.6",
+        "s": "rumour",
+        "v": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rumour": true
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "duet",
+      "title": "Main story: Claude Duet leaves research preview",
+      "points": [
+        "**Claude Duet** is a separate app you message like a colleague. It checks connected tools such as email and calendar every few hours and starts work without being asked: proposing meeting times, building slide decks, or drafting a website update from a meeting transcript.",
+        "Since 10 December there's no waitlist. It's on Pro, Max, Ultra and Team in 153 countries, on iOS, Android, Mac and the web (claude.ai/duet). Free plans aren't included, and Enterprise customers can request a private beta through sales.",
+        "**It isn't available yet in the UK, the EEA or Switzerland.** Anthropic says it's working on adding them.",
+        "On Team plans, Duet switches on automatically on **17 December** unless an Owner turns it on sooner or keeps it off.",
+        "Each morning it sends a brief with priorities, overnight updates and meeting prep. A Tasks tab shows shared to-dos and a Make tab holds finished files. Where there's no connector it uses its own cloud browser, and you can take over at any point.",
+        "Compared with the preview, it asks about a third less often before email, calendar and document work, and you can set standing rules, such as posting to one Slack channel without asking. Higher-risk actions like payments and deletions still need your approval.",
+        "There's no extra fee, but it uses your plan's limits, and background work counts towards your weekly limit. It runs on Claude Opus 5.5 by default."
+      ],
+      "videos": [],
+      "links": [
+        {
+          "t": "Claude Duet is out of research preview",
+          "src": "Claude changelog",
+          "u": "https://claude.com/changelog/claude-duet-out-of-research-preview",
+          "n": "The official announcement, 10 December."
+        },
+        {
+          "t": "Work has a new rhythm with Claude Duet",
+          "src": "Claude",
+          "u": "https://claude.com/resources/articles/claude-duet-waitlist-lifted"
+        },
+        {
+          "t": "Get started with Claude Duet",
+          "src": "Claude Help Center",
+          "u": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+          "n": "Plans, countries, settings and limitations."
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "title": "Other Claude news: Claude Tag, Explore and QuickBooks",
+      "points": [
+        "**Claude Tag in Slack** (8 December) is out of beta on Team and Enterprise. In channels Claude has been added to, you can tag it and hand it work; it posts a checklist in the thread, keeps it updated and shares the result there.",
+        "In the generally available version, Claude decides when to join a discussion, keeps per-channel notes that members can correct, and supports personal connectors and group DMs. Anthropic says more than 20,000 organisations use it every week.",
+        "There's no per-seat fee: channel work is billed by usage under a spend limit the Owner sets during setup. Team plans buy usage credits first.",
+        "**Explore** (beta, 9 December): a page at claude.ai/explore for finding artifacts your coworkers have shared, such as dashboards and calculators. Use one as it is, or choose “Make your own” for a private copy you can change with Claude.",
+        "Explore is on by default for Team; on Enterprise an Owner has to turn it on. **Be careful**: a coworker's copy of your artifact may include its files and any saved data they can see. The public Explore page isn't available in the UK or EU.",
+        "**QuickBooks plugin** (7 December, US only, all plans): categorise transactions, match them to invoices and pull profit and loss reports from inside Claude. The old connector leaves the Marketplace on 22 December.",
+        "**Dispatch** in Claude Cowork was retired on 11 December. Cowork in the cloud replaces it, and its data can be exported from Settings > Desktop app for at least 30 days.",
+        "You can now accept an artifact invite with your existing Claude account, even if it was sent to a different email address."
+      ],
+      "videos": [],
+      "links": [
+        {
+          "t": "Claude Tag is now generally available in Slack",
+          "src": "Claude",
+          "u": "https://claude.com/resources/articles/claude-tag-generally-available-in-slack"
+        },
+        {
+          "t": "Find and build on artifacts your coworkers share",
+          "src": "Claude",
+          "u": "https://claude.com/blog/explore-artifacts"
+        },
+        {
+          "t": "Bringing QuickBooks Financial Platform into Claude",
+          "src": "Claude changelog",
+          "u": "https://claude.com/changelog/bringing-quickbooks-financial-platform-into-claude"
+        },
+        {
+          "t": "Dispatch in Claude Cowork is now retired",
+          "src": "Claude changelog",
+          "u": "https://claude.com/changelog/dispatch-is-now-retired"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "title": "Content and social: write and schedule posts from Claude",
+      "points": [
+        "On 11 December, **BulkPublish** released plugins for Claude and several other assistants, connected through MCP. In one request you can write posts for several networks, schedule them by time zone, upload media in bulk and check analytics.",
+        "It covers 15 networks, including LinkedIn, Instagram, TikTok, YouTube and Google Business Profile. You connect with OAuth, so no API keys are needed.",
+        "It works on every plan, including Free; Pro is $13.99 a month and Business $39.99, and the unified inbox is only on those two. It's a third-party service, not an Anthropic tool."
+      ],
+      "videos": [],
+      "links": [
+        {
+          "t": "BulkPublish Launches AI Social Media Publishing Plugins for Claude, ChatGPT, Muse, and Grok Bot",
+          "src": "EIN Presswire",
+          "u": "https://www.einnews.com/pr_news/961904906/bulkpublish-launches-ai-social-media-publishing-plugins-for-claude-chatgpt-muse-and-grok-bot"
+        }
+      ]
+    },
+    {
+      "id": "dev",
+      "title": "For developers, in brief",
+      "points": [
+        "**Async tools** (9 December, generally available): apps can tell Claude a tool is still running and send the result later, so Claude isn't left waiting.",
+        "**Claude Code**: press `p` in `/workflows` to resume a stopped multi-agent job, and from 13 December Claude can read your VS Code terminal.",
+        "In **Claude Managed Agents**, custom tools can now use any permission policy, including auto mode (beta).",
+        "**Usage Policy** (8 December): using Claude to develop new ways to break widely used cryptography is now prohibited. Adding encryption to an app or finding bugs in cryptography code is still allowed."
+      ],
+      "videos": [],
+      "links": [
+        {
+          "t": "Async tools let Claude keep working while tools run",
+          "src": "Claude changelog",
+          "u": "https://claude.com/changelog/async-tools-keep-claude-working"
+        },
+        {
+          "t": "Ask about your VS Code terminal",
+          "src": "Claude changelog",
+          "u": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs"
+        },
+        {
+          "t": "Updates to our Usage Policy and cyber safeguards for cryptanalysis",
+          "src": "Claude changelog",
+          "u": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+        }
+      ]
+    },
+    {
+      "id": "rumour",
+      "title": "Rumour of the week: a 5.6 release? Nothing official yet",
+      "points": [
+        "A MindStudio post on 8 December says developers believe new Opus and Sonnet builds are answering under the 5.5 name: better output, fewer repeated errors, and a Sonnet that matches Opus on some tasks. All of this is **unconfirmed**, and the “5.6” name comes from the community.",
+        "What is official: in a 10 December update to its Risk Report, Anthropic said it has delayed pretraining its next frontier model **until January** to improve security and alignment, and will delay further if it isn't satisfied with progress.",
+        "The same report names “Model 7” as Anthropic's current best internal model, but says nothing about a public release."
+      ],
+      "videos": [],
+      "links": [
+        {
+          "t": "Claude Opus 5.6 and Sonnet 5.6: Inside Anthropic's Quiet Model Swap",
+          "src": "MindStudio",
+          "u": "https://www.mindstudio.ai/blog/claude-opus-sonnet-5-6-stealth-upgrade",
+          "n": "Every claim here is unverified."
+        },
+        {
+          "t": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+          "src": "Anthropic",
+          "u": "https://www.anthropic.com/news/risk-report-updates"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Where is Claude Duet not available yet?",
+      "a": "The UK, the EEA and Switzerland."
+    },
+    {
+      "q": "When does Duet switch on automatically for Team plans?",
+      "a": "17 December, unless an Owner keeps it off."
+    },
+    {
+      "q": "How is Claude Tag in Slack billed?",
+      "a": "No per-seat fee; channel work is billed by usage under a spend limit."
+    },
+    {
+      "q": "What does “Make your own” do in Explore?",
+      "a": "It makes a private copy of a coworker's artifact that you can change with Claude."
+    }
+  ],
+  "carousel": {
+    "cover": {
+      "title": "Claude Duet leaves research preview",
+      "sub": "4 Claude updates marketers should know this week"
+    },
+    "slides": [
+      {
+        "type": "list",
+        "title": "The week in 30 seconds",
+        "items": [
+          "**Claude Duet**: a proactive agent for paid plans",
+          "**Claude Tag**: Claude in Slack, out of beta",
+          "**Explore**: find and copy coworkers' artifacts",
+          "**Social**: a plugin to schedule posts from Claude",
+          "**Rumour**: “5.6” talk, nothing confirmed"
+        ]
+      },
+      {
+        "type": "item",
+        "tag": "Main story",
+        "title": "Meet Claude Duet",
+        "lead": "It checks your email and calendar and starts work first.",
+        "bullets": [
+          "A morning brief with priorities and meeting prep",
+          "Drafts in your apps; you decide what's sent",
+          "Uses a cloud browser where there's no connector",
+          "Payments and deletions still need your approval"
+        ]
+      },
+      {
+        "type": "item",
+        "tag": "Main story",
+        "title": "Who can use Duet",
+        "lead": "No waitlist on Pro, Max, Ultra and Team.",
+        "bullets": [
+          "153 countries, on iOS, Android, Mac and web",
+          "Not yet in the UK, EEA or Switzerland",
+          "Team plans: on by default from 17 December",
+          "No extra fee, but it uses your plan's limits"
+        ]
+      },
+      {
+        "type": "item",
+        "tag": "Product news",
+        "title": "Claude Tag in Slack",
+        "lead": "Out of beta on Team and Enterprise.",
+        "bullets": [
+          "Tag @Claude in a channel and hand it work",
+          "It can now decide when to join a discussion",
+          "No per-seat fee; usage billed under spend limits",
+          "An Owner sets it up and picks the limit"
+        ]
+      },
+      {
+        "type": "item",
+        "tag": "Product news",
+        "title": "Explore (beta)",
+        "lead": "A page for artifacts your coworkers share.",
+        "bullets": [
+          "Dashboards, trackers, calculators and more",
+          "“Make your own” gives you a private copy",
+          "Copies may include files and saved data",
+          "On by default for Team; Enterprise opts in"
+        ]
+      },
+      {
+        "type": "item",
+        "tag": "Social",
+        "title": "Schedule posts from Claude",
+        "lead": "A new plugin from BulkPublish, a third party.",
+        "bullets": [
+          "Write, schedule and cross-post in one request",
+          "15 networks, including LinkedIn and TikTok",
+          "OAuth sign-in, no API keys",
+          "Works on its Free plan; Pro from $13.99/month"
+        ]
+      },
+      {
+        "type": "map",
+        "title": "Which update touches which channel"
+      },
+      {
+        "type": "item",
+        "tag": "Also this week",
+        "title": "Briefly",
+        "lead": "",
+        "bullets": [
+          "**QuickBooks**: bookkeeping in Claude (US only)",
+          "**Dispatch**: retired in Cowork; export your data",
+          "**Rumour**: Opus/Sonnet “5.6” reports, unconfirmed"
+        ]
+      }
+    ],
+    "cta": {
+      "title": "Get the full newsletter",
+      "sub": "Free PDF with every update and link, plus a quick quiz.",
+      "url": "mrsobhani.uk/newsletter"
+    }
+  },
+  "post": "Claude Duet is out of research preview, but it isn't available in the UK yet.\n\nThat was the Claude update marketers will hear most about this week (7–13 December). There was more:\n\n• Claude Duet: a proactive agent that checks your email and calendar, sends a morning brief and starts work before you ask. No waitlist on Pro, Max, Ultra and Team in 153 countries; not yet in the UK, EEA or Switzerland.\n• Claude Tag in Slack: now generally available on Team and Enterprise. Tag @Claude in a channel to hand it work; no per-seat fee, usage billed under spend limits.\n• Explore (beta): a page for finding and copying the dashboards and tools your coworkers built as Claude artifacts.\n• Social: a new BulkPublish plugin lets you write, schedule and cross-post to 15 networks from inside Claude.\n\nI put every update, with links, into a free weekly newsletter. Swipe through the carousel for the highlights, and download the full issue here:\nhttps://mrsobhani.uk/newsletter/\n\n#Claude #AI #DigitalMarketing #SocialMedia #Slack"
+}

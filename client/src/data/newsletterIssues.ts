@@ -16,6 +16,25 @@ export type NewsletterIssue = {
 
 export const newsletterIssues: NewsletterIssue[] = [
   {
+    "id": "2026-w50",
+    "no": 3,
+    "from": "2026-12-07",
+    "to": "2026-12-13",
+    "dates": "7–13 December 2026",
+    "title": "Claude Duet is out of research preview: a proactive agent for paid plans, but not yet in the UK",
+    "summary": "Claude Tag also became generally available in Slack this week, a new Explore page lets you find coworkers' artifacts, and a new plugin lets you schedule social posts from inside Claude.",
+    "highlights": [
+      "Claude Duet (10 December): the agent that checks your email and calendar and starts work before you ask is now on Pro, Max, Ultra and Team with no waitlist. It isn't available in the UK, the EEA or Switzerland yet.",
+      "Claude Tag in Slack (8 December): out of beta. Tag Claude in a Slack channel and hand it work; there's no per-seat fee, and usage is billed under spend limits.",
+      "Explore (beta, 9 December): a page for finding the dashboards and tools your coworkers built with Claude; “Make your own” gives you a private copy.",
+      "Social: a new BulkPublish plugin lets you write and schedule posts for 15 social networks from inside Claude, including on its Free plan.",
+      "Rumour: testers say new Opus and Sonnet builds are answering under the 5.5 name. Anthropic hasn't confirmed this, and says it has delayed pretraining its next model until January."
+    ],
+    "pdf": "/newsletter/claude-this-week-2026-w50.pdf",
+    "pages": 4,
+    "sizeKb": 99
+  },
+  {
     "id": "2026-w49",
     "no": 2,
     "from": "2026-11-30",

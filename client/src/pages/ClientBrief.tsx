@@ -15,6 +15,7 @@ import {
   type TextField,
 } from "@/content/brief";
 import { CONTACT } from "@/content/offer";
+import { SHOW_FREELANCE_OFFER } from "@/content/visibility";
 import { cn } from "@/lib/utils";
 import { sendForm } from "@/lib/web3forms";
 import {
@@ -251,9 +252,9 @@ export default function ClientBrief() {
           Tell me about your business
         </h1>
         <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          Thanks for getting in touch. This helps me prepare for our free
-          strategy call, so we spend the 30 minutes on your goals rather than
-          the basics.
+          {SHOW_FREELANCE_OFFER
+            ? "Thanks for getting in touch. This helps me prepare for our free strategy call, so we spend the 30 minutes on your goals rather than the basics."
+            : "Thanks for getting in touch. A few questions about your store, your goals and your numbers, so I can get back to you properly."}
         </p>
         <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-secondary">
           <li className="flex items-center gap-2">
@@ -429,8 +430,9 @@ export default function ClientBrief() {
                 className="mt-0.5 h-5 w-5 shrink-0 accent-[#1e3a8a]"
               />
               <span>
-                I agree that my answers are used to prepare for our call and
-                plan my campaigns, as described in the{" "}
+                {SHOW_FREELANCE_OFFER
+                  ? "I agree that my answers are used to prepare for our call and plan my campaigns, as described in the "
+                  : "I agree that my answers are used to reply to me, as described in the "}
                 <a
                   href="/privacy-policy/"
                   className="font-semibold text-secondary underline"
@@ -511,9 +513,9 @@ export default function ClientBrief() {
       </form>
 
       <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
-        Your answers stay on this device until you send them. They're sent to me
-        by email through Web3Forms and used only to prepare for our call and
-        plan your campaigns. I don't share them with anyone else. See my{" "}
+        {SHOW_FREELANCE_OFFER
+          ? "Your answers stay on this device until you send them. They're sent to me by email through Web3Forms and used only to prepare for our call and plan your campaigns. I don't share them with anyone else. See my "
+          : "Your answers stay on this device until you send them. They're sent to me by email through Web3Forms and used only to reply to you. I don't share them with anyone else. See my "}
         <a
           href="/privacy-policy/"
           className="font-semibold text-secondary underline"
@@ -794,8 +796,9 @@ function Thanks({ name }: { name: string }) {
           Thanks{name ? `, ${name}` : ""}! Your brief is on its way
         </h1>
         <p className="mx-auto mt-3 max-w-xl text-lg text-muted-foreground">
-          I'll read your answers and get back to you within 2 working days to
-          arrange our free strategy call.
+          {SHOW_FREELANCE_OFFER
+            ? "I'll read your answers and get back to you within 2 working days to arrange our free strategy call."
+            : "I'll read your answers and get back to you within 2 working days."}
         </p>
       </div>
       <div className="mx-auto mt-8 max-w-xl rounded-2xl bg-background/70 p-6">
@@ -805,15 +808,17 @@ function Thanks({ name }: { name: string }) {
         <NextSteps className="text-secondary" />
       </div>
       <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <Button
-          asChild
-          className="h-12 rounded-full px-6 text-base font-bold shadow-lg shadow-primary/20"
-        >
-          <Link href="/contact/">
-            <CalendarCheck className="h-5 w-5" aria-hidden="true" />
-            Pick a call time now
-          </Link>
-        </Button>
+        {SHOW_FREELANCE_OFFER && (
+          <Button
+            asChild
+            className="h-12 rounded-full px-6 text-base font-bold shadow-lg shadow-primary/20"
+          >
+            <Link href="/contact/">
+              <CalendarCheck className="h-5 w-5" aria-hidden="true" />
+              Pick a call time now
+            </Link>
+          </Button>
+        )}
         <Button
           asChild
           variant="outline"

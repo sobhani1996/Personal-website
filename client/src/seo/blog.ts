@@ -1,4 +1,4 @@
-import { SHOW_FREELANCE_OFFER } from "@/content/visibility";
+import { SHOW_CLIENT_BRIEF, SHOW_FREELANCE_OFFER } from "@/content/visibility";
 import { blogPostsData, listedPosts, type BlogPost } from "@/data/blogPosts";
 import { isListed } from "@/data/blogCuration";
 import type { HeadData } from "./head";
@@ -21,9 +21,11 @@ function truncate(text: string, max: number) {
 const absolute = (src: string) =>
   src.startsWith("/") ? `${SITE_URL}${src}` : src;
 
-// Pages that only exist while the freelance offer is switched on.
-const OFFER_PATHS =
-  /^\/(services|google-ads-management|meta-ads-management|digital-marketing-consultancy|pricing|roas-calculator|brief)(\/|$)/;
+// Pages that only exist while the freelance offer is switched on. The client
+// brief has its own switch.
+const OFFER_PATHS = SHOW_CLIENT_BRIEF
+  ? /^\/(services|google-ads-management|meta-ads-management|digital-marketing-consultancy|pricing|roas-calculator)(\/|$)/
+  : /^\/(services|google-ads-management|meta-ads-management|digital-marketing-consultancy|pricing|roas-calculator|brief)(\/|$)/;
 const publishedSlugs = new Set(blogPostsData.map(p => p.slug));
 
 /** True when an internal link points at a page that isn't published. */

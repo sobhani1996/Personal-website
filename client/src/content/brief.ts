@@ -5,6 +5,7 @@ import {
   COMMISSION_RANGE,
   OFFER_AD_SPEND_NOTE,
 } from "./offer";
+import { SHOW_FREELANCE_OFFER } from "./visibility";
 
 type Base = {
   id: string;
@@ -137,7 +138,9 @@ export const BRIEF_SECTIONS: BriefSection[] = [
         options: opts("Yes", "Not yet, I'm moving to Shopify", "No"),
         note: {
           when: "No",
-          text: "I work only with Shopify stores, but you're welcome to send your brief. If you're thinking of moving to Shopify, I'm happy to talk it through.",
+          text: SHOW_FREELANCE_OFFER
+            ? "I work only with Shopify stores, but you're welcome to send your brief. If you're thinking of moving to Shopify, I'm happy to talk it through."
+            : "That's fine, you're welcome to send your brief.",
         },
       },
       {
@@ -213,12 +216,20 @@ export const BRIEF_SECTIONS: BriefSection[] = [
     id: "numbers",
     short: "Numbers",
     title: "Sales, budget and tracking",
-    intro: `These help me set your fee rate (${COMMISSION_RANGE} of conversion value). Rough figures are fine and stay confidential.`,
-    note: OFFER_AD_SPEND_NOTE,
-    link: {
-      href: CALCULATOR_HREF,
-      text: "Not sure what your numbers mean? Try the profit calculator",
-    },
+    // Fees and the profit calculator only appear while the offer is on.
+    ...(SHOW_FREELANCE_OFFER
+      ? {
+          intro: `These help me set your fee rate (${COMMISSION_RANGE} of conversion value). Rough figures are fine and stay confidential.`,
+          note: OFFER_AD_SPEND_NOTE,
+          link: {
+            href: CALCULATOR_HREF,
+            text: "Not sure what your numbers mean? Try the profit calculator",
+          },
+        }
+      : {
+          intro:
+            "These help me understand your store. Rough figures are fine and stay confidential.",
+        }),
     fields: [
       {
         kind: "text",
@@ -240,7 +251,9 @@ export const BRIEF_SECTIONS: BriefSection[] = [
         kind: "choice",
         id: "revenue",
         label: "Rough monthly online sales",
-        hint: "Your average over the last three months. This sets your commission rate.",
+        hint: SHOW_FREELANCE_OFFER
+          ? "Your average over the last three months. This sets your commission rate."
+          : "Your average over the last three months.",
         options: opts(
           "Under £10,000",
           "£10,000 – £30,000",
@@ -275,7 +288,9 @@ export const BRIEF_SECTIONS: BriefSection[] = [
         kind: "choice",
         id: "tracking",
         label: "What do you already have?",
-        hint: "Don't worry if it's nothing: I set up tracking for free.",
+        hint: SHOW_FREELANCE_OFFER
+          ? "Don't worry if it's nothing: I set up tracking for free."
+          : "Don't worry if it's nothing.",
         multiple: true,
         exclusive: "None of these / not sure",
         options: opts(
@@ -297,9 +312,14 @@ export const BRIEF_SECTIONS: BriefSection[] = [
   },
 ];
 
-export const BRIEF_NEXT_STEPS = [
-  "I review your answers within 2 working days.",
-  "We have a free 30-minute strategy call. I'll tell you honestly whether Google Ads or Meta Ads can be profitable for you.",
-  "If it's a fit, we agree your fee rate and the value per lead in writing before launch.",
-  "I set up tracking and build your campaigns for free.",
-];
+export const BRIEF_NEXT_STEPS = SHOW_FREELANCE_OFFER
+  ? [
+      "I review your answers within 2 working days.",
+      "We have a free 30-minute strategy call. I'll tell you honestly whether Google Ads or Meta Ads can be profitable for you.",
+      "If it's a fit, we agree your fee rate and the value per lead in writing before launch.",
+      "I set up tracking and build your campaigns for free.",
+    ]
+  : [
+      "I read your answers within 2 working days.",
+      "I get back to you by email or phone.",
+    ];

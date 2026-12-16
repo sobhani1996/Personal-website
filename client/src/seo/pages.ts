@@ -7,7 +7,7 @@ import {
   META_ADS_FAQ,
   PRICING_FAQ,
 } from "@/content/offer";
-import { SHOW_FREELANCE_OFFER } from "@/content/visibility";
+import { SHOW_CLIENT_BRIEF, SHOW_FREELANCE_OFFER } from "@/content/visibility";
 import type { HeadData } from "./head";
 import {
   breadcrumbs,
@@ -172,15 +172,6 @@ const OFFER_PAGES: PageSeo[] = SHOW_FREELANCE_OFFER
           faqPage(url, CALCULATOR_FAQ),
         ],
       },
-      {
-        // Shared directly with prospects, so it stays out of search results.
-        path: "/brief",
-        title: "Client Project Brief | Mori Sobhani",
-        description:
-          "A short questionnaire for Shopify store owners to prepare for a free Google Ads or Meta Ads strategy call with Mori Sobhani.",
-        crumb: "Client brief",
-        noindex: true,
-      },
     ]
   : [];
 
@@ -309,7 +300,23 @@ const SITE_PAGES: PageSeo[] = [
   },
 ];
 
-export const PAGES: PageSeo[] = [...SITE_PAGES, ...OFFER_PAGES];
+// Shared directly with prospects, so it stays out of search results.
+const BRIEF_PAGES: PageSeo[] =
+  SHOW_FREELANCE_OFFER || SHOW_CLIENT_BRIEF
+    ? [
+        {
+          path: "/brief",
+          title: "Client Project Brief | Mori Sobhani",
+          description: SHOW_FREELANCE_OFFER
+            ? "A short questionnaire for Shopify store owners to prepare for a free Google Ads or Meta Ads strategy call with Mori Sobhani."
+            : "A short questionnaire for online store owners to share their store, goals and numbers with Mori Sobhani.",
+          crumb: "Client brief",
+          noindex: true,
+        },
+      ]
+    : [];
+
+export const PAGES: PageSeo[] = [...SITE_PAGES, ...OFFER_PAGES, ...BRIEF_PAGES];
 
 export const NOT_FOUND_SEO: PageSeo = {
   path: "/404",

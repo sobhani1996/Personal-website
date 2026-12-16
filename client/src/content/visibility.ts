@@ -15,3 +15,10 @@
  * be regenerated).
  */
 export const SHOW_FREELANCE_OFFER = false;
+
+/**
+ * The client brief at /brief/: a questionnaire I share directly. It isn't
+ * linked from the site and stays out of search results. While the freelance
+ * offer is off it shows no fees, prices or call booking.
+ */
+export const SHOW_CLIENT_BRIEF = true;

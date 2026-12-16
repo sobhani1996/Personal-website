@@ -6,7 +6,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import CookieConsent from "@/components/CookieConsent";
 import { Route, Router as WouterRouter, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
-import { SHOW_FREELANCE_OFFER } from "./content/visibility";
+import { SHOW_CLIENT_BRIEF, SHOW_FREELANCE_OFFER } from "./content/visibility";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { applyHead } from "./seo/head";
 import { headForPath, headForPage, NOT_FOUND_SEO } from "./seo/pages";
@@ -46,9 +46,14 @@ const offerRoutes = SHOW_FREELANCE_OFFER
         path: "/roas-calculator",
         page: lazy(() => import("@/pages/RoasCalculator")),
       },
-      { path: "/brief", page: lazy(() => import("@/pages/ClientBrief")) },
     ]
   : [];
+
+// The client brief can be switched on by itself (see content/visibility.ts).
+const ClientBrief =
+  SHOW_FREELANCE_OFFER || SHOW_CLIENT_BRIEF
+    ? lazy(() => import("@/pages/ClientBrief"))
+    : null;
 
 // Keeps the title, description, canonical and structured data in sync with the
 // current page after client-side navigation. Blog posts set their own head.
@@ -85,6 +90,7 @@ function Routes() {
         <Route path="/blog/:slug" component={BlogPost} />
         <Route path="/newsletter" component={Newsletter} />
         <Route path="/contact" component={Contact} />
+        {ClientBrief && <Route path="/brief" component={ClientBrief} />}
         <Route path="/privacy-policy" component={PrivacyPolicy} />
         <Route path="/terms-of-service" component={TermsOfService} />
         {/* Final fallback route */}

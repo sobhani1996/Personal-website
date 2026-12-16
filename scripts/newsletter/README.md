@@ -57,6 +57,10 @@ Open Font License) are in `fonts/`. The script writes:
 Copy the newest file as a template.
 
 - `id`, `no`, `from`, `to` (dates as YYYY-MM-DD)
+- `theme` (optional): `"claude"` uses the Claude palette (#D97757, #F4F3EE,
+  #B1ADA1, #141413) and the Claude symbol from `assets/claude-symbol.png`,
+  with a line saying the newsletter is independent and not affiliated with
+  Anthropic. Leave it out for the original navy look (issues 1 to 3).
 - `headline`, `dek`, `tldr` (4-5 items)
 - `map`: `areas` (six columns: Google Ads, Meta Ads, SEO, GA4, Content,
   Social) and `rows` (`t`, `s` = a section id, `v` = six values 0/1/2,
@@ -66,7 +70,7 @@ Copy the newest file as a template.
 - `quiz`: `q`, `a`
 - `carousel`: `cover` (`title`, `sub`), `slides` (`list` with `items`,
   `item` with `tag`, `title`, `lead`, `bullets`, or `map`), `cta` (`title`,
-  `sub`, `url`). Cover and closing slides are added automatically; keep the
+  `sub`, `url`, optional `note` for the small line under the link). Cover and closing slides are added automatically; keep the
   total at 8 to 10 slides.
 - `post`: the LinkedIn post text, ending with the link
   https://mrsobhani.uk/newsletter/

@@ -20,7 +20,26 @@ const HERE = import.meta.dirname;
 const ROOT = path.resolve(HERE, "../..");
 const SITE = "https://mrsobhani.uk";
 const LINKEDIN = "https://www.linkedin.com/in/mori-sobhani/";
-const C = { navy: "#13377a", yellow: "#ffc21f", bg: "#eef1f7", ink: "#152139", mute: "#5c6782", rule: "#dde3ee", coral: "#ff8a5c" };
+// Colour themes. An issue picks one with "theme"; issues without it keep the original navy look.
+// "claude" uses the Claude palette and the Claude symbol (assets/claude-symbol.png).
+const THEMES = {
+  default: {
+    navy: "#13377a", yellow: "#ffc21f", bg: "#eef1f7", ink: "#152139", mute: "#5c6782", rule: "#dde3ee", coral: "#ff8a5c",
+    soft: "#dfe7f6", soft2: "#c9d6ef", line: "rgba(255,194,31,.55)",
+    tagline: "New Claude features for marketers, from the past week's videos",
+    about: "Claude This Week is a free weekly roundup of new Claude features and what they mean for Google Ads, Meta Ads, SEO, GA4, content and social media.",
+    symbol: false,
+  },
+  claude: {
+    navy: "#141413", yellow: "#D97757", bg: "#F4F3EE", ink: "#141413", mute: "#6f6c64", rule: "#e2dfd5", coral: "#B1ADA1",
+    soft: "#e9e6dc", soft2: "#c9c5b9", line: "rgba(217,119,87,.6)",
+    tagline: "What's new in Claude for e-commerce and paid media",
+    about: "Claude This Week is a free weekly note on what's new in Claude for e-commerce and paid media: Google Ads, Meta Ads, Shopping, marketplaces and measurement.",
+    symbol: true,
+  },
+};
+const DISCLAIMER = "Independent newsletter. Not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.";
+let C = THEMES.default;
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 const id = process.argv[2];
@@ -31,6 +50,8 @@ if (!/^\d{4}-w\d{2}$/.test(id || "")) {
 const issueFile = path.join(HERE, "issues", `${id}.json`);
 const issue = JSON.parse(fs.readFileSync(issueFile, "utf8"));
 check(issue);
+C = THEMES[issue.theme || "default"] || THEMES.default;
+const SYMBOL = C.symbol ? dataUri(path.join(HERE, "assets", "claude-symbol.png"), "image/png") : "";
 
 const pdfName = `claude-this-week-${id}.pdf`;
 const pdfPath = path.join(ROOT, "client/public/newsletter", pdfName);
@@ -98,6 +119,7 @@ function loadPlaywright() {
 
 function check(i) {
   const need = ["id", "no", "from", "to", "headline", "dek", "tldr", "map", "sections"];
+  if (i.theme && !THEMES[i.theme]) throw new Error(`Unknown theme "${i.theme}"`);
   for (const k of need) if (i[k] == null) throw new Error(`Issue is missing "${k}"`);
   if (i.id !== id) throw new Error(`Issue id ${i.id} doesn't match ${id}`);
   const ids = new Set(i.sections.map(s => s.id));
@@ -176,11 +198,14 @@ code{font:8.5pt ui-monospace,Menlo,Consolas,monospace;background:${C.bg};padding
 .cover{background:${C.navy};color:#fff;border-radius:18px;padding:22px 26px 26px}
 .ct{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .nm{font:800 15pt/1.2 Nunito,Arial,sans-serif;margin:0}
-.nm small{display:block;font:400 9pt/1.4 Lato,Arial,sans-serif;color:#c9d6ef;margin-top:3px}
-.is{text-align:right;font-size:9pt;line-height:1.45;color:#c9d6ef;margin:0}
+.nm small{display:block;font:400 9pt/1.4 Lato,Arial,sans-serif;color:${C.soft2};margin-top:3px}
+.nm{display:flex;align-items:center;gap:10px}
+.nm img{width:34px;height:34px}
+.is{text-align:right;font-size:9pt;line-height:1.45;color:${C.soft2};margin:0}
+.disc{font-size:8pt;color:${C.mute};margin:6px 0 0}
 .is b{display:block;color:${C.yellow};font:800 11pt/1.3 Nunito,Arial,sans-serif}
 .cover h1{font-weight:800;font-size:26pt;line-height:1.1;margin:20px 0 8px;letter-spacing:-.01em}
-.dek{font-size:11.5pt;line-height:1.5;color:#dfe7f6;margin:0}
+.dek{font-size:11.5pt;line-height:1.5;color:${C.soft};margin:0}
 .box{border:1px solid ${C.rule};border-radius:14px;padding:14px 18px;margin-top:14px;break-inside:avoid}
 .box h2{font-size:12pt;margin:0 0 6px;color:${C.navy}}
 .tl{margin:0;padding:0;list-style:none}
@@ -221,7 +246,7 @@ code{font:8.5pt ui-monospace,Menlo,Consolas,monospace;background:${C.bg};padding
 .about a{font-weight:700}
 </style></head><body>
 <header class="cover">
-  <div class="ct"><p class="nm">Claude This Week<small>New Claude features for marketers, from the past week's videos</small></p><p class="is"><b>Issue ${i.no}</b>${esc(range(i.from, i.to))}</p></div>
+  <div class="ct"><p class="nm">${SYMBOL ? `<img src="${SYMBOL}" alt="">` : ""}<span>Claude This Week<small>${esc(C.tagline)}</small></span></p><p class="is"><b>Issue ${i.no}</b>${esc(range(i.from, i.to))}</p></div>
   <h1>${md(i.headline)}</h1>
   <p class="dek">${md(i.dek)}</p>
 </header>
@@ -229,7 +254,7 @@ code{font:8.5pt ui-monospace,Menlo,Consolas,monospace;background:${C.bg};padding
 <section class="box map"><h2>Which update touches which channel</h2><table><thead><tr><th></th>${areas.map(a => `<th>${esc(a.t)}</th>`).join("")}</tr></thead><tbody>${mapRows}</tbody></table><p class="key">Large dot: directly useful. Small dot: helpful. Dashed line: not relevant to marketing for now.</p></section>
 ${sections}
 ${quiz}
-<section class="about"><h2>About this newsletter</h2><p>Claude This Week is a free weekly roundup of new Claude features and what they mean for Google Ads, Meta Ads, SEO, GA4, content and social media. It's put together by Mori Sobhani, a Digital Marketing Manager in the UK specialising in e-commerce, Google Ads and Meta Ads, with research and drafting help from Claude.</p><p>Every issue: <a href="${SITE}/newsletter/">mrsobhani.uk/newsletter</a>. Follow on LinkedIn: <a href="${LINKEDIN}">linkedin.com/in/mori-sobhani</a></p></section>
+<section class="about"><h2>About this newsletter</h2><p>${esc(C.about)} It's put together by Mori Sobhani, a Digital Marketing Manager in the UK specialising in e-commerce, Google Ads and Meta Ads, with research and drafting help from Claude.</p><p>Every issue: <a href="${SITE}/newsletter/">mrsobhani.uk/newsletter</a>. Follow on LinkedIn: <a href="${LINKEDIN}">linkedin.com/in/mori-sobhani</a></p>${SYMBOL ? `<p class="disc">${DISCLAIMER}</p>` : ""}</section>
 </body></html>`;
 }
 
@@ -239,7 +264,9 @@ function carouselHtml(i) {
   const areas = i.map.areas;
   const all = [{ type: "cover" }, ...k.slides, { type: "cta" }];
   const N = all.length;
-  const head = (n, dark) => `<div class="top"><span class="brand">Claude This Week</span><span class="count">${n} / ${N}</span></div>`;
+  const head = (n, dark) => `<div class="top"><span class="brand">${SYMBOL ? `<img src="${SYMBOL}" alt="">` : ""}Claude This Week</span><span class="count">${n} / ${N}</span></div>`;
+  const note = esc(k.cta.note || "Link in the post. A new issue every week: follow me so you don't miss the next one.");
+  const disc = SYMBOL ? `<p class="disc">${DISCLAIMER}</p>` : "";
   const foot = (dark, swipe) => `<div class="foot"><span class="me"><img src="${logo}" alt=""><span><b>Mori Sobhani</b>mrsobhani.uk</span></span>${swipe ? '<span class="swipe">Swipe <svg width="44" height="24" viewBox="0 0 44 24" aria-hidden="true"><path d="M2 12h38M30 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' : ""}</div>`;
   const route = (big) => {
     const rows = i.map.rows;
@@ -253,9 +280,9 @@ function carouselHtml(i) {
   };
   const slide = (s, n) => {
     if (s.type === "cover")
-      return `<section class="slide navy">${head(n, true)}<div class="body"><p class="chip">Issue ${i.no}, ${esc(range(i.from, i.to))}</p><h1>${md(k.cover.title)}</h1><p class="sub">${md(k.cover.sub)}</p></div>${route(false)}${foot(true, true)}</section>`;
+      return `<section class="slide navy">${head(n, true)}${SYMBOL ? `<img class="big-sym" src="${SYMBOL}" alt="">` : ""}<div class="body"><p class="chip">Issue ${i.no}, ${esc(range(i.from, i.to))}</p><h1>${md(k.cover.title)}</h1><p class="sub">${md(k.cover.sub)}</p></div>${route(false)}${foot(true, true)}</section>`;
     if (s.type === "cta")
-      return `<section class="slide yellow">${head(n)}<div class="body"><h1>${md(k.cta.title)}</h1><p class="sub">${md(k.cta.sub)}</p><p class="url">${esc(k.cta.url)}</p><p class="note">Link in the post. A new issue every week: follow me so you don't miss the next one.</p></div>${foot(false, false)}</section>`;
+      return `<section class="slide yellow">${head(n)}<div class="body"><h1>${md(k.cta.title)}</h1><p class="sub">${md(k.cta.sub)}</p><p class="url">${esc(k.cta.url)}</p><p class="note">${note}</p>${disc}</div>${foot(false, false)}</section>`;
     if (s.type === "map")
       return `<section class="slide navy">${head(n, true)}<div class="body"><h2>${md(s.title)}</h2>${route(true)}<p class="key">Large dot: directly useful. Small dot: helpful. Dashed: not relevant to marketing for now.</p></div>${foot(true, false)}</section>`;
     if (s.type === "list")
@@ -277,13 +304,18 @@ body{font-family:Lato,Arial,sans-serif;color:${C.ink};-webkit-print-color-adjust
 .top{display:flex;justify-content:space-between;align-items:center;font:800 30px/1 Nunito,Arial,sans-serif}
 .navy .top{color:#fff}
 .top .count{font:700 26px/1 Lato,Arial,sans-serif;opacity:.7}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:44px;height:44px}
+.yellow .brand img{filter:brightness(0)}
+.big-sym{position:absolute;right:70px;top:150px;width:230px;height:230px}
+.disc{font:400 22px/1.4 Lato,Arial,sans-serif;color:${C.ink};opacity:.75;margin:28px 0 0;max-width:820px}
 .body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
 .chip{align-self:flex-start;font:700 30px/1 Lato,Arial,sans-serif;background:${C.yellow};color:${C.navy};border-radius:99px;padding:16px 28px;margin:0 0 40px}
 .yellow .chip,.navy .chip{background:${C.yellow};color:${C.navy}}
 h1{font:800 104px/1.02 Nunito,Arial,sans-serif;letter-spacing:-.02em;margin:0 0 36px}
 h2{font:800 80px/1.05 Nunito,Arial,sans-serif;letter-spacing:-.015em;margin:0 0 40px;color:${C.navy}}
 .navy h2{color:#fff}
-.sub{font:400 42px/1.35 Lato,Arial,sans-serif;margin:0;color:#dfe7f6;max-width:860px}
+.sub{font:400 42px/1.35 Lato,Arial,sans-serif;margin:0;color:${C.soft};max-width:860px}
 .yellow h1{color:${C.navy}}
 .yellow .sub{color:${C.ink}}
 .lead{font:700 42px/1.3 Lato,Arial,sans-serif;margin:0 0 44px;color:${C.ink};max-width:880px}
@@ -303,12 +335,12 @@ strong{font-weight:700;color:${C.navy}}
 .me{display:flex;align-items:center;gap:20px;font:400 26px/1.25 Lato,Arial,sans-serif}
 .me img{width:72px;height:72px;border-radius:50%;background:#fff}
 .me b{display:block;font:800 30px/1.2 Nunito,Arial,sans-serif}
-.navy .me{color:#dfe7f6}
+.navy .me{color:${C.soft}}
 .navy .me b{color:#fff}
 .swipe{display:flex;align-items:center;gap:14px;font:800 32px/1 Nunito,Arial,sans-serif;color:${C.yellow}}
 .route{display:flex;flex-direction:column;gap:22px;margin:0 0 44px;opacity:.95}
 .rr{display:grid;grid-template-columns:repeat(${areas.length},1fr);align-items:center;position:relative;height:30px}
-.rr::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:4px solid rgba(255,194,31,.55)}
+.rr::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:4px solid ${C.line}}
 .rr.z::before{border-top-style:dashed;border-color:rgba(255,255,255,.3)}
 .rr.ru::before{border-top:4px dashed ${C.coral}}
 .rc{display:flex;justify-content:center;position:relative}
@@ -317,12 +349,12 @@ strong{font-weight:700;color:${C.navy}}
 .rc .s2{width:40px;height:40px;box-shadow:0 0 0 8px ${C.navy}}
 .route.big{gap:0;margin:0 0 30px}
 .route.big .rh,.route.big .rr{grid-template-columns:300px repeat(${areas.length},1fr);display:grid}
-.route.big .rh span{font:700 24px/1.15 Lato,Arial,sans-serif;color:#c9d6ef;text-align:center;padding:0 4px 18px;align-self:end}
+.route.big .rh span{font:700 24px/1.15 Lato,Arial,sans-serif;color:${C.soft2};text-align:center;padding:0 4px 18px;align-self:end}
 .route.big .rr{height:92px;border-top:2px solid rgba(255,255,255,.14)}
 .route.big .rr::before{left:300px}
 .rl{font:700 30px/1.2 Lato,Arial,sans-serif;color:#fff;padding-right:14px;position:relative;z-index:1}
 .rl em{display:inline-block;font:700 20px/1 Lato,Arial,sans-serif;font-style:normal;background:${C.coral};color:${C.ink};border-radius:99px;padding:6px 12px;margin-left:10px;vertical-align:4px}
-.key{font:400 26px/1.4 Lato,Arial,sans-serif;color:#c9d6ef;margin:0}
+.key{font:400 26px/1.4 Lato,Arial,sans-serif;color:${C.soft2};margin:0}
 </style></head><body>${all.map((s, n) => slide(s, n + 1)).join("")}</body></html>`;
 }
 
